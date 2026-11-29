@@ -222,7 +222,11 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
   padding:22px;border:1px solid var(--line);border-radius:24px;background:var(--panel)}
 .teaser h2{margin:0 0 4px;font-size:19px}.teaser p{margin:0;color:var(--mut)}
 .pz-foot{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:40px 0 34px;color:var(--mut);font-size:12.5px}
-.pz-foot span:first-child{color:var(--txt);font-weight:700;letter-spacing:.04em}
+.pz-foot b{color:var(--txt);font-weight:700}
+.pz-foot>span>b{margin-right:8px}
+.pz-foot-r{display:flex;flex-wrap:wrap;gap:4px 20px}
+.pz-foot-c{display:inline-flex;align-items:baseline;gap:8px}
+.pz-foot .pz-credit{font-size:inherit;opacity:1}
 
 /* логопак */
 .brand-p{padding:0 22px}
@@ -424,7 +428,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .hero-ver:hover .material-symbols-rounded{transform:translateX(3px)}
 .pz-foot a{color:inherit;text-decoration:none}
 .pz-foot a:hover,.pz-foot a:focus-visible{color:var(--txt);text-decoration:underline;text-underline-offset:3px}
-.pz-foot-v{margin-left:6px;font-weight:500;letter-spacing:0;color:var(--mut)!important}
 
 /* ---------- Changelog: «жидкая» шапка и таймлайн выпусков ---------- */
 .cl{padding:0 22px;overflow-x:clip} /* размытый фон шапки не должен расширять страницу на телефоне */

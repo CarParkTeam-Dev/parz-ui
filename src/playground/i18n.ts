@@ -192,6 +192,7 @@ const D: Record<string, [string, string]> = {
   'Сделано командой': ['Crafted by', 'Ստեղծել են'],
   'React-компоненты с жидкой анимацией': ['React components with liquid motion', 'React կոմպոնենտներ հեղուկ անիմացիայով'],
   'Живые, упругие и плавные детали интерфейса. Каждый компонент настраивается в редакторе и сразу даёт готовый код.': ['Lively, springy and smooth interface pieces. Tune every component in its editor and get ready-to-paste code.', 'Կենդանի, առաձգական և սահուն ինտերֆեյսի տարրեր։ Յուրաքանչյուր կոմպոնենտ կարգավորվում է խմբագրում և անմիջապես տալիս պատրաստի կոդ։'],
+  'Компоненты от': ['Components by', 'Կոմպոնենտները՝'],
   'Компоненты': ['Components', 'Կոմպոնենտներ'],
   'Навигация, где подсветка перетекает каплей, кнопки пружинят, а на компьютере меню становится шапкой с поиском.': ['Navigation where the highlight flows like a drop, buttons spring back, and on desktop the menu becomes a header with search.', 'Նավիգացիա, որտեղ լուսավորումը հոսում է կաթիլի պես, կոճակները զսպանակում են, իսկ համակարգչում մենյուն դառնում է որոնմամբ վերնագոտի։'],
   'Открыть редактор': ['Open editor', 'Բացել խմբագիրը'],

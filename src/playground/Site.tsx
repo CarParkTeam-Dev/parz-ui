@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ParzMenu, AnimoLogo, ParzToggle, ParzCheckbox, ParzSlider, ParzRange, ParzButton, ParzProgress, ParzBadge, ParzVideo, ParzTabs, ParzExpander, ParzDays, ParzAvatar, ParzAvatarGroup, ParzColorPicker, ParzNumberFlow, ParzRuler, ParzTitleTabs, ParzPager, ParzSelect, ParzInput, ParzTooltip, ParzDialog, ParzWindow, Icon, type TabItem } from '../lib';
+import { ParzMenu, AnimoLogo, ParzToggle, ParzCheckbox, ParzSlider, ParzRange, ParzButton, ParzProgress, ParzBadge, ParzVideo, ParzTabs, ParzExpander, ParzDays, ParzAvatar, ParzAvatarGroup, ParzColorPicker, ParzNumberFlow, ParzRuler, ParzTitleTabs, ParzPager, ParzSelect, ParzInput, ParzTooltip, ParzDialog, ParzWindow, ParzCredit, Icon, type TabItem } from '../lib';
 import { MenuEditor, Seg } from './App';
 import { LogoEditor } from './LogoEditor';
 import { ToggleEditor } from './ToggleEditor';
@@ -860,8 +860,11 @@ function TranslationNote({ lang }: { lang: Lang }) {
 export function Footer({ lang }: { lang: Lang }) {
   return (
     <footer className="pz-foot">
-      <span>Parz UI <a className="pz-foot-v" href="#/changelog">v{pkg.version}</a></span>
-      <span><a href="#/changelog">{tr(lang, 'Что нового')}</a> · {tr(lang, 'Сделано командой')} CarPark Team &amp; Dev.CarPark · © 2026</span>
+      <span><b>Parz UI</b> © 2026 CarPark Team &amp; Dev.CarPark</span>
+      <span className="pz-foot-r">
+        <a href="#/changelog">{tr(lang, 'Что нового')}</a>
+        <span className="pz-foot-c"><ParzCredit prefix={tr(lang, 'Компоненты от')} /> <a href="#/changelog">v{pkg.version}</a></span>
+      </span>
     </footer>
   );
 }
