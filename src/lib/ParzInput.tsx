@@ -245,7 +245,7 @@ export const ParzInput = forwardRef<ParzInputElement, ParzInputProps>(function P
   const dk = useRef(0);
   const down = (e: RPointerEvent<HTMLDivElement>) => {
     const x = el.current, t = e.target as HTMLElement;
-    if (!x || e.button !== 0 || rest.disabled || t.closest('button,a')) return;
+    if (!x || e.button !== 0 || rest.disabled || !e.currentTarget.contains(t) || t.closest('button,a')) return;
     if (document.activeElement !== x && !rest.readOnly && !reduced()) {
       const r = e.currentTarget.getBoundingClientRect(), k = ++dk.current, s = Math.max(0.35, spec.squish);
       setDrop({ k, x: e.clientX - r.left, y: e.clientY - r.top });
@@ -296,7 +296,7 @@ export const ParzInput = forwardRef<ParzInputElement, ParzInputProps>(function P
       bad && 'is-error', off && 'is-disabled', !off && rest.readOnly && 'is-readonly', className].filter(Boolean).join(' ')}>
       {label && !floating && <label className="pz-in-label" htmlFor={id}>{label}{req}</label>}
       <div ref={field} className="pz-in-field" onPointerDown={down}
-        onMouseDown={e => { if (!(e.target as HTMLElement).closest('button,a,input,select,textarea,label,[tabindex]')) e.preventDefault(); /* фокус не уходит из поля */ }}>
+        onMouseDown={e => { if (e.currentTarget.contains(e.target as Node) && !(e.target as HTMLElement).closest('button,a,input,select,textarea,label,[tabindex]')) e.preventDefault(); /* фокус не уходит из поля */ }}>
         <span className="pz-in-drops" aria-hidden="true">{drop && <i key={drop.k} style={{ left: drop.x, top: drop.y }} />}</span>
         {lead && <span className="pz-in-ic" aria-hidden="true">{lead}</span>}
         {prefix != null && <span className="pz-in-affix">{prefix}</span>}

@@ -47,3 +47,5 @@ export { ParzSelect } from './ParzSelect';
 export type { ParzSelectProps, ParzSelectOption, ParzSelectIcons, ParzSelectLabels, ParzSelectSize, ParzSelectTheme, ParzSelectPresentation } from './ParzSelect';
 export { ParzInput } from './ParzInput';
 export type { ParzInputProps, ParzInputElement, ParzInputType, ParzInputSize, ParzInputTheme, ParzInputLabelPosition, ParzInputLabels, ParzInputIcons } from './ParzInput';
+export { ParzTooltip } from './ParzTooltip';
+export type { ParzTooltipProps, ParzTooltipCard, ParzTooltipDetails, ParzTooltipLink, ParzTooltipLabels, ParzTooltipSide, ParzTooltipTheme, ParzTooltipTouch } from './ParzTooltip';

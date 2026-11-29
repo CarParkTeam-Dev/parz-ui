@@ -840,3 +840,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .in-limit{align-items:stretch;gap:10px}
 .in-limit>span{font-size:13px}
 .in-limit>.pz-tabs{align-self:flex-start}
+/* Parz Tooltip */
+.tip-row{display:flex;gap:10px}
+.tip-stage{min-height:340px;justify-content:flex-start;gap:26px}
+.tip-far{margin-top:auto}
+.card-demo--tooltip{background:radial-gradient(90% 80% at 20% 15%,#4d3a1d 0%,transparent 60%),radial-gradient(80% 80% at 85% 90%,#1d2f4d 0%,transparent 60%),#0b0b0e}
