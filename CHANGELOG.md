@@ -12,6 +12,9 @@ npm update @carparkteam/parz-ui
 
 ## Unreleased
 
+### Added
+- **Parz Select** — new component: a select whose popover grows out of the field, picks the side with more room and always stays fully on screen; on narrow screens the list slides up as a bottom sheet you can drag down to close. Optional and set by props: search across all levels (`searchable`), `placeholder`, nested lists (`options` inside an option, `subselect`), captions (`label`, `hint`, `error`, `description`, `showDescriptions`), `showPath`, `clearable`. Icons: options take your own SVG, an image URL, Material or built-in icons (`icon`); Select’s own arrow, check, magnifier and other icons can be replaced (`icons`). Keyboard, `name` for forms, dark and light themes. Supports `ParzProvider`.
+
 ## 1.2.0 — 2026-11-29
 
 ### Added

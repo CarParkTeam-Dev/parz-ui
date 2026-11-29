@@ -831,3 +831,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
   .hero-cmd code .pz-nf{min-width:0}
   .hero-cmd code .pz-nf-row{flex-wrap:wrap;row-gap:3px}
 }
+/* Parz Select */
+.card-demo--select{background:radial-gradient(90% 80% at 20% 20%,#1d4d3f 0%,transparent 60%),radial-gradient(80% 80% at 85% 85%,#2a2650 0%,transparent 60%),#0b0b0e}
+.card-demo--select .pz-sel{width:min(260px,100%)}

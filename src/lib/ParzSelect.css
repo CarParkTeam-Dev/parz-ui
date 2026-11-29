@@ -1,0 +1,164 @@
+/* Parz UI · Parz Select */
+/* цвета общие для поля и панели: панель живёт в body и не наследует их от поля */
+.pz-sel,.pz-sel-layer{--pz-sel-accent:#6ee7a0;--pz-sel-fg:#f4f4f6;--pz-sel-sub:rgba(244,244,246,.62);--pz-sel-field-bg:rgba(255,255,255,.08);--pz-sel-field-hover:rgba(255,255,255,.13);
+  --pz-sel-bg:rgba(28,28,34,.86);--pz-sel-sheet-bg:#1c1c22;--pz-sel-hl:rgba(255,255,255,.09);--pz-sel-ring:#7aa7ff;--pz-sel-err:#ff6b78;--pz-sel-drop:rgba(255,255,255,.22);
+  --pz-sel-sh:0 18px 40px -16px rgba(0,0,0,.55),0 0 0 1px rgba(127,127,140,.2),inset 0 1px 0 rgba(255,255,255,.1);
+  --pz-sel-ease:cubic-bezier(.34,1.3,.64,1);--pz-sel-dur:.5s;--pz-sel-soft:cubic-bezier(.32,.72,0,1);--ltb-icon:20px;color:var(--pz-sel-fg)}
+.pz-sel.pz-sel--light,.pz-sel-layer.pz-sel--light{--pz-sel-accent:#12804a;--pz-sel-fg:#16161b;--pz-sel-sub:rgba(22,22,27,.62);--pz-sel-field-bg:rgba(22,22,27,.06);--pz-sel-field-hover:rgba(22,22,27,.1);
+  --pz-sel-bg:rgba(255,255,255,.9);--pz-sel-sheet-bg:#fff;--pz-sel-hl:rgba(22,22,27,.06);--pz-sel-ring:#3d6fe0;--pz-sel-err:#cf2438;--pz-sel-drop:rgba(22,22,27,.12);
+  --pz-sel-sh:0 18px 40px -18px rgba(20,20,40,.32),0 0 0 1px rgba(22,22,27,.1),inset 0 1px 0 #fff}
+.pz-sel--sm{--pz-sel-h:36px;--pz-sel-fs:13.5px;--pz-sel-r:12px}
+.pz-sel--md{--pz-sel-h:44px;--pz-sel-fs:15px;--pz-sel-r:14px}
+.pz-sel--lg{--pz-sel-h:52px;--pz-sel-fs:16.5px;--pz-sel-r:17px}
+.pz-sel{display:flex;flex-direction:column;gap:7px;box-sizing:border-box;width:280px;max-width:100%;min-width:0;font-size:var(--pz-sel-fs);line-height:1.3}
+/* только стандартные значки: у своих svg заливку и обводку не трогаем */
+:is(.pz-sel-chev,.pz-sel-cross,.pz-sel-lens,.pz-sel-ck){fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* обрезаемый текст с запасом сверху и снизу — низ букв (g, р, армянские) не режется */
+.pz-sel-tx{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-block:.2em;margin-block:-.2em}
+.pz-sel-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:is(.pz-sel-ic,.pz-sel-own){flex:none;display:inline-grid;place-items:center;width:var(--_i);height:var(--_i);font-size:var(--_i);line-height:1}
+.pz-sel-ic{--_i:var(--pz-sel-icon,20px)}
+.pz-sel-own{--_i:var(--pz-sel-ui-icon,18px)}
+:is(.pz-sel-ic,.pz-sel-own) .ltb-icon{display:grid;place-items:center;width:100%;height:100%}
+:is(.pz-sel-ic,.pz-sel-own) :is(.ltb-ms,.ltb-mi){font-size:inherit}
+/* svg и картинка вписываются в размер значка с сохранением пропорций */
+:is(.pz-sel-ic,.pz-sel-own) .ltb-icon>:is(svg,img){display:block;width:100%;height:100%;max-width:none;object-fit:contain}
+:is(.pz-sel-ic,.pz-sel-own) .ltb-icon>.ltb-s{display:none}
+/* свои значки на местах стандартных */
+.pz-sel-own--chev{color:var(--pz-sel-sub);transition:transform var(--pz-sel-dur) var(--pz-sel-ease)}
+.pz-sel.is-open .pz-sel-own--chev{transform:rotate(180deg)}
+.pz-sel-field.has-x .pz-sel-own--chev{position:absolute;inset-inline-end:11px}
+.pz-sel-own--lens{position:absolute;inset-inline-start:10px;color:var(--pz-sel-sub);pointer-events:none}
+.pz-sel-own--go{color:var(--pz-sel-sub)}
+.pz-sel-own--ck{color:var(--pz-sel-accent);opacity:0;scale:.4;transition:opacity .2s,scale var(--pz-sel-dur) var(--pz-sel-ease)}
+.is-on>.pz-sel-own--ck{opacity:1;scale:1}
+
+/* ---------- поле ---------- */
+.pz-sel-label{align-self:flex-start;max-width:100%;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.pz-sel-note{font-size:12.5px;color:var(--pz-sel-sub);overflow-wrap:anywhere;animation:pzSelNote var(--pz-sel-dur) var(--pz-sel-ease)}
+.is-error>.pz-sel-note{color:var(--pz-sel-err)}
+@keyframes pzSelNote{from{opacity:0;transform:translateY(-5px)}}
+.pz-sel-field{position:relative;min-width:0}
+.pz-sel .pz-sel-trig{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;height:var(--pz-sel-h);margin:0;padding:0 14px;
+  border:0;border-radius:var(--pz-sel-r);background:var(--pz-sel-field-bg);color:inherit;font:inherit;font-weight:500;text-align:start;cursor:pointer;
+  user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;will-change:transform;backface-visibility:hidden;
+  transition:background-color .2s,box-shadow .25s,scale .16s cubic-bezier(.3,0,.3,1)}
+.pz-sel .pz-sel-trig.is-press{scale:.985 .93}
+@media (hover:hover){.pz-sel .pz-sel-trig:not(:disabled):hover{background:var(--pz-sel-field-hover)}}
+.pz-sel.is-open .pz-sel-trig{background:var(--pz-sel-field-hover)}
+.pz-sel.is-error .pz-sel-trig{box-shadow:inset 0 0 0 1.5px var(--pz-sel-err)}
+.pz-sel .pz-sel-trig:focus-visible{outline:2px solid var(--pz-sel-ring);outline-offset:2px}
+.pz-sel.is-disabled{opacity:.45}
+.pz-sel.is-disabled .pz-sel-trig{cursor:not-allowed}
+.pz-sel-field.has-x .pz-sel-trig{padding-inline-end:46px}
+.pz-sel-field.has-x .pz-sel-trig>.pz-sel-chev{position:absolute;inset-inline-end:14px}
+.pz-sel-v{flex:1;min-width:0;display:flex;align-items:center;gap:9px;animation:pzSelVal var(--pz-sel-dur) var(--pz-sel-ease)}
+.pz-sel-v.is-ph{color:var(--pz-sel-sub)}
+@keyframes pzSelVal{from{opacity:0;transform:translateY(.55em);filter:blur(3px)}}
+.pz-sel-chev{flex:none;width:11px;height:7px;transition:transform var(--pz-sel-dur) var(--pz-sel-ease)}
+.pz-sel-trig>.pz-sel-chev{color:var(--pz-sel-sub)}
+.pz-sel.is-open .pz-sel-trig>.pz-sel-chev{transform:rotate(180deg)}
+.pz-sel-drop{position:absolute;z-index:-1;width:120%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,var(--pz-sel-drop) 0%,transparent 62%);transform:translate(-50%,-50%) scale(0);animation:pzSelDrop .65s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes pzSelDrop{60%{opacity:1}to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+
+/* круглые кнопки с крестиком */
+.pz-sel .pz-sel-x,.pz-sel-layer :is(.pz-sel-close,.pz-sel-qx){display:grid;place-items:center;margin:0;padding:0;border:0;border-radius:50%;background:none;color:var(--pz-sel-sub);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background-color .2s,color .2s,scale calc(var(--pz-sel-dur)*.5) var(--pz-sel-ease)}
+.pz-sel-cross{width:12px;height:12px}
+.pz-sel .pz-sel-x{position:absolute;top:50%;inset-inline-end:32px;width:28px;height:28px;margin-top:-14px;animation:pzSelX var(--pz-sel-dur) var(--pz-sel-ease)}
+.pz-sel-field.has-x .pz-sel-trig{padding-inline-end:64px}
+@keyframes pzSelX{from{opacity:0;transform:scale(.4)}}
+@media (hover:hover){.pz-sel .pz-sel-x:hover,.pz-sel-layer :is(.pz-sel-close,.pz-sel-qx):hover{color:var(--pz-sel-fg);background:var(--pz-sel-hl)}}
+.pz-sel .pz-sel-x:active,.pz-sel-layer :is(.pz-sel-close,.pz-sel-qx):active{scale:.86;transition-duration:.1s}
+.pz-sel .pz-sel-x:focus-visible,.pz-sel-layer button:focus-visible{outline:2px solid var(--pz-sel-ring);outline-offset:-2px}
+
+/* ---------- слой ---------- */
+.pz-sel-layer{position:fixed;inset:0;z-index:1000;pointer-events:none;font-size:15px;line-height:1.3}
+.pz-sel-pos{position:fixed}
+.pz-sel-panel{position:absolute;left:0;top:0;width:100%;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;outline:0;
+  border-radius:20px;background:var(--pz-sel-bg);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:var(--pz-sel-sh)}
+.pz-sel-layer.is-open .pz-sel-panel{pointer-events:auto}
+
+/* окно вырастает каплей из поля; чем выше окно, тем меньше размах: перелёт пружины не больше запаса 12px у края экрана */
+.is-pop .pz-sel-panel{opacity:0;transform-origin:50% -8px;transform:translateY(-8px) scale(.92,var(--pz-sel-sy,.7));
+  transition:opacity .18s cubic-bezier(.4,0,1,1),transform .24s cubic-bezier(.4,0,1,1)}
+.is-pop.is-up .pz-sel-panel{top:auto;bottom:0;transform-origin:50% calc(100% + 8px);transform:translateY(8px) scale(.92,var(--pz-sel-sy,.7))}
+.is-pop.is-open .pz-sel-panel{opacity:1;transform:none;transition:opacity .2s cubic-bezier(.2,0,0,1),transform var(--pz-sel-dur) var(--pz-sel-ease)}
+
+/* панель снизу */
+.pz-sel-scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;touch-action:none;transition:opacity .3s}
+.is-open>.pz-sel-scrim{opacity:1;pointer-events:auto}
+.is-sheet .pz-sel-pos{overflow:clip;overflow-clip-margin:0}
+.is-sheet .pz-sel-panel{top:auto;bottom:-40px;left:50%;width:min(100%,560px);margin-left:calc(min(100%,560px)/-2);padding-bottom:calc(40px + env(safe-area-inset-bottom));
+  border-radius:26px 26px 0 0;background:var(--pz-sel-sheet-bg);-webkit-backdrop-filter:none;backdrop-filter:none;
+  transform:translateY(105%);transition:transform .32s cubic-bezier(.4,0,.8,.4)}
+/* 40px под нижним краем: когда пружина перелетает вверх, под панелью не видно щели */
+.is-sheet.is-open .pz-sel-panel{transform:translateY(var(--pz-sel-dy,0px));transition:transform var(--pz-sel-dur) var(--pz-sel-ease)}
+.is-sheet.is-open.is-drag .pz-sel-panel{transition:none}
+.pz-sel-top{position:relative;flex:none;display:flex;align-items:center;gap:10px;min-height:40px;padding:16px 10px 4px 20px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.is-drag .pz-sel-top{cursor:grabbing}
+.pz-sel-grab{position:absolute;top:7px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:9px;background:var(--pz-sel-sub);opacity:.6;transition:width var(--pz-sel-dur) var(--pz-sel-ease),margin var(--pz-sel-dur) var(--pz-sel-ease)}
+.is-drag .pz-sel-grab{width:50px;margin-left:-25px}
+.pz-sel-title{flex:1;font-size:17px;font-weight:650}
+.pz-sel-layer .pz-sel-close{flex:none;width:40px;height:40px}
+
+/* ---------- поиск ---------- */
+.pz-sel-search{position:relative;flex:none;display:flex;align-items:center;margin:8px 8px 2px}
+.pz-sel-lens{position:absolute;inset-inline-start:11px;width:16px;height:16px;color:var(--pz-sel-sub);pointer-events:none}
+.pz-sel-layer .pz-sel-search input{flex:1;min-width:0;box-sizing:border-box;height:38px;margin:0;padding:0 38px 0 36px;border:0;border-radius:13px;outline:0;
+  background:var(--pz-sel-hl);color:inherit;font:inherit;font-size:14.5px;-webkit-appearance:none;appearance:none;transition:box-shadow .2s}
+.pz-sel-layer .pz-sel-search input::placeholder{color:var(--pz-sel-sub);opacity:1}
+.pz-sel-layer .pz-sel-search input:focus{box-shadow:inset 0 0 0 1.5px var(--pz-sel-ring)}
+.pz-sel-layer .pz-sel-qx{position:absolute;inset-inline-end:5px;width:28px;height:28px;animation:pzSelX var(--pz-sel-dur) var(--pz-sel-ease)}
+.is-sheet .pz-sel-search{margin:6px 14px 4px}
+.pz-sel-layer.is-sheet .pz-sel-search input{height:44px;font-size:16px} /* меньше 16px — iPhone приблизит страницу */
+
+/* ---------- уровни и варианты ---------- */
+/* высота меняется мягко и без перелёта — иначе окно на миг вышло бы за экран */
+.pz-sel-body{position:relative;flex:0 1 auto;min-height:0;overflow:hidden;transition:height .42s var(--pz-sel-soft)}
+.pz-sel-layer:not(.is-open) .pz-sel-body{transition:none}
+.pz-sel-level{position:absolute;inset:0;display:flex;flex-direction:column}
+.pz-sel-level.is-in-fwd{animation:pzSelInF var(--pz-sel-dur) var(--pz-sel-ease)}
+.pz-sel-level.is-in-back{animation:pzSelInB var(--pz-sel-dur) var(--pz-sel-ease)}
+.pz-sel-level.is-out-fwd{pointer-events:none;animation:pzSelOutF .28s var(--pz-sel-soft) forwards}
+.pz-sel-level.is-out-back{pointer-events:none;animation:pzSelOutB .28s var(--pz-sel-soft) forwards}
+@keyframes pzSelInF{from{opacity:0;transform:translateX(38%)}}
+@keyframes pzSelInB{from{opacity:0;transform:translateX(-38%)}}
+@keyframes pzSelOutF{to{opacity:0;transform:translateX(-30%)}}
+@keyframes pzSelOutB{to{opacity:0;transform:translateX(30%)}}
+.pz-sel-layer .pz-sel-back{flex:none;display:flex;align-items:center;gap:10px;box-sizing:border-box;min-height:42px;margin:0;padding:6px 18px 2px;border:0;background:none;color:var(--pz-sel-sub);
+  font:inherit;font-size:14px;font-weight:600;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s}
+.pz-sel-back .pz-sel-chev{transform:rotate(90deg)}
+@media (hover:hover){.pz-sel-layer .pz-sel-back:hover{color:var(--pz-sel-fg)}.pz-sel-back:hover .pz-sel-chev{transform:translateX(-3px) rotate(90deg)}}
+.pz-sel-list{position:relative;flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;outline:0;scrollbar-width:thin;scrollbar-color:var(--pz-sel-hl) transparent}
+.pz-sel-rows{position:relative;isolation:isolate;box-sizing:border-box;padding:6px}
+.pz-sel-hl{position:absolute;z-index:-1;left:6px;right:6px;top:0;border-radius:14px;background:var(--pz-sel-hl);opacity:0;pointer-events:none;
+  transition:transform calc(var(--pz-sel-dur)*.8) var(--pz-sel-ease),height .3s var(--pz-sel-soft),opacity .2s}
+.pz-sel-hl.is-on{opacity:1}
+.pz-sel-o{display:flex;align-items:center;gap:11px;box-sizing:border-box;min-height:40px;padding:8px 12px;border-radius:14px;cursor:pointer;
+  user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:color .25s,scale calc(var(--pz-sel-dur)*.5) var(--pz-sel-ease)}
+.is-sheet .pz-sel-rows{padding-inline:10px}
+.is-sheet .pz-sel-hl{left:10px;right:10px}
+.is-sheet .pz-sel-o{min-height:50px}
+.is-sheet .pz-sel-back{min-height:48px;padding-inline:22px}
+.pz-sel-o:not(.is-off):active{scale:.975;transition-duration:.1s}
+@media (hover:none){.pz-sel-o:not(.is-off):active{background:var(--pz-sel-hl)}}
+.pz-sel-o.is-off{opacity:.42;cursor:not-allowed}
+.pz-sel-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+.pz-sel-t>span{font-weight:500}
+.pz-sel-t>small{font-size:12.5px;color:var(--pz-sel-sub)}
+.pz-sel-o.is-on .pz-sel-t>span,.pz-sel-in,.pz-sel-ck{color:var(--pz-sel-accent)}
+.pz-sel-in{flex:0 1 auto;max-width:45%;font-size:13px}
+.pz-sel-go{color:var(--pz-sel-sub);transform:rotate(-90deg)}
+/* галочка дорисовывается */
+.pz-sel-ck{flex:none;width:17px;height:17px;opacity:0}
+.pz-sel-ck path{stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .4s var(--pz-sel-soft)}
+.is-on>.pz-sel-ck{opacity:1}
+.is-on>.pz-sel-ck path{stroke-dashoffset:0}
+.pz-sel-head{padding:12px 12px 5px;font-size:13px;font-weight:600;color:var(--pz-sel-sub);overflow-wrap:anywhere}
+.pz-sel-empty{padding:22px 14px;text-align:center;color:var(--pz-sel-sub);animation:pzSelNote var(--pz-sel-dur) var(--pz-sel-ease)}
+
+@media (prefers-reduced-motion:reduce){
+  .pz-sel *,.pz-sel-layer,.pz-sel-layer *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}

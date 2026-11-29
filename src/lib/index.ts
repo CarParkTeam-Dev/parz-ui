@@ -43,3 +43,5 @@ export { ParzPager, parzRubber } from './ParzPager';
 export type { ParzPagerProps, ParzPagerHandle, ParzPagerEffect, ParzPagerTheme, ParzPagerLabels } from './ParzPager';
 export { ParzTitleTabs } from './ParzTitleTabs';
 export type { ParzTitleTabsProps, ParzTitleTabsItem, ParzTitleTabsHandle, ParzTitleTabsAction, ParzTitleTabsLabels, ParzTitleTabsSize, ParzTitleTabsTheme } from './ParzTitleTabs';
+export { ParzSelect } from './ParzSelect';
+export type { ParzSelectProps, ParzSelectOption, ParzSelectIcons, ParzSelectLabels, ParzSelectSize, ParzSelectTheme, ParzSelectPresentation } from './ParzSelect';
