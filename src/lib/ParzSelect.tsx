@@ -1,7 +1,8 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type KeyboardEvent as RKeyboardEvent, type PointerEvent as RPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { Icon, ensureIconFont, parseIcon, type IconSpec } from './Icon';
+import { Glyph, ensureIconFont, hasIcon, isIconUrl, parseIcon, type IconSpec } from './Icon';
 import { parzSpringCss, useParzMotion, type ParzMotionPreset } from './ParzProvider';
+import { ScrollThumb } from './ScrollThumb';
 import './ParzSelect.css';
 
 export type ParzSelectSize = 'sm' | 'md' | 'lg';
@@ -137,18 +138,9 @@ function useNarrow(width: number) {
   return v;
 }
 
-/* строка — адрес картинки, а не имя значка: '/a.svg', './a.png', 'https://…', 'data:image/…', 'assets/a.svg' */
-const isUrl = (s: string) => /^(https?:|blob:|data:image\/|\.{0,2}\/)/i.test(s) || /\.(svg|png|webp|avif|jpe?g|gif)([?#].*)?$/i.test(s);
-/** Значок любого вида. Картинка по адресу показывается через <img>: скрипты внутри svg не выполняются. */
-function Glyph({ icon }: { icon: IconSpec }) {
-  return typeof icon === 'string' && isUrl(icon)
-    ? <span className="ltb-icon"><img src={icon} alt="" draggable={false} /></span>
-    : <Icon icon={icon} />;
-}
-const has = (i: IconSpec) => i !== undefined && i !== null && i !== false && i !== '';
 /** Свой значок, если он задан, иначе стандартный. */
 const own = (icon: IconSpec | undefined, cls: string, base: ReactNode) =>
-  has(icon) ? <span className={`pz-sel-own ${cls}`} aria-hidden="true"><Glyph icon={icon} /></span> : base;
+  hasIcon(icon) ? <span className={`pz-sel-own ${cls}`} aria-hidden="true"><Glyph icon={icon} /></span> : base;
 const optionIcons = (list: ParzSelectOption[]): IconSpec[] => list.flatMap(o => [o.icon, ...optionIcons(o.options ?? [])]);
 
 const Chevron = ({ className }: { className: string }) => <svg className={className} viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg>;
@@ -167,7 +159,7 @@ export function ParzSelect(p: ParzSelectProps) {
   // шрифт Material нужен, только если такие значки есть; загружаем заранее, до открытия списка
   const ic = p.icons ?? {};
   const fonts = [...new Set([...optionIcons(p.options), ...Object.values(ic)].flatMap(i => {
-    if (typeof i !== 'string' || isUrl(i)) return [];
+    if (typeof i !== 'string' || isIconUrl(i)) return [];
     const x = parseIcon(i);
     return x.kind === 'ms' || x.kind === 'mi' ? [`${x.kind}:font:${x.style}`] : [];
   }))].sort().join(' ');
@@ -247,7 +239,7 @@ export function ParzSelect(p: ParzSelectProps) {
     const vw = Math.min(vv?.width ?? Infinity, document.documentElement.clientWidth);
     const chrome = el.offsetHeight - b.offsetHeight;
     let need = 1; // +1: высоты округлены, без запаса появилась бы лишняя полоса прокрутки
-    for (const c of Array.from(lv.children) as HTMLElement[]) need += c === list.current ? (c.firstElementChild as HTMLElement).offsetHeight : c.offsetHeight;
+    for (const c of Array.from(lv.children) as HTMLElement[]) if (!c.classList.contains('pz-scr')) need += c === list.current ? (c.firstElementChild as HTMLElement).offsetHeight : c.offsetHeight;
     let g: Geo;
     if (sheet) {
       const max = Math.max(0, vh - 28 - chrome);
@@ -527,7 +519,7 @@ export function ParzSelect(p: ParzSelectProps) {
                 onPointerMove={e => { if (e.pointerType === 'mouse' && !r.off && i !== active) { byKey.current = false; setActive(i); } }}
                 onMouseDown={e => e.preventDefault() /* фокус остаётся в поиске или списке */}
                 onClick={() => { byKey.current = !coarse(); pick(r); }}>
-                {has(o.icon) && <span className="pz-sel-ic" aria-hidden="true"><Glyph icon={o.icon} /></span>}
+                {hasIcon(o.icon) && <span className="pz-sel-ic" aria-hidden="true"><Glyph icon={o.icon} /></span>}
                 <span className="pz-sel-t">
                   <span>{o.label}</span>
                   {cap && <small>{cap}</small>}
@@ -542,6 +534,7 @@ export function ParzSelect(p: ParzSelectProps) {
           {!v.rows.length && <div className="pz-sel-empty" role="status">{L.empty}</div>}
         </div>
       </div>
+      {!old && <ScrollThumb target={list} squish={spec.squish} />}
     </>
   );
 
@@ -568,7 +561,7 @@ export function ParzSelect(p: ParzSelectProps) {
           }}>
           {drop && <span key={drop.k} className="pz-sel-drop" style={{ left: `${drop.x}%`, top: `${drop.y}%` }} />}
           <span key={chosen?.o.value ?? ''} className={`pz-sel-v${chosen ? '' : ' is-ph'}`}>
-            {chosen && has(chosen.o.icon) && <span className="pz-sel-ic" aria-hidden="true"><Glyph icon={chosen.o.icon} /></span>}
+            {chosen && hasIcon(chosen.o.icon) && <span className="pz-sel-ic" aria-hidden="true"><Glyph icon={chosen.o.icon} /></span>}
             <span className="pz-sel-tx">{chosen ? text : p.placeholder || ' '}</span>
           </span>
           {own(ic.chevron, 'pz-sel-own--chev', <Chevron className="pz-sel-chev" />)}

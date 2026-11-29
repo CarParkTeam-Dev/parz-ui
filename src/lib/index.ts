@@ -45,3 +45,5 @@ export { ParzTitleTabs } from './ParzTitleTabs';
 export type { ParzTitleTabsProps, ParzTitleTabsItem, ParzTitleTabsHandle, ParzTitleTabsAction, ParzTitleTabsLabels, ParzTitleTabsSize, ParzTitleTabsTheme } from './ParzTitleTabs';
 export { ParzSelect } from './ParzSelect';
 export type { ParzSelectProps, ParzSelectOption, ParzSelectIcons, ParzSelectLabels, ParzSelectSize, ParzSelectTheme, ParzSelectPresentation } from './ParzSelect';
+export { ParzInput } from './ParzInput';
+export type { ParzInputProps, ParzInputElement, ParzInputType, ParzInputSize, ParzInputTheme, ParzInputLabelPosition, ParzInputLabels, ParzInputIcons } from './ParzInput';

@@ -38,7 +38,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
   transition:transform .55s cubic-bezier(.34,1.4,.5,1)}
 .sec.is-open .sec-h1::after{transform:translateY(2px) rotate(-135deg)}
 /* высота: мягкий старт и долгое «растекание» в конце; закрытие чуть быстрее */
-.sec-w{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.4,0,.2,1)}
+.sec-w{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.4,0,.2,1)}
 .sec.is-open .sec-w{grid-template-rows:1fr;transition:grid-template-rows .56s cubic-bezier(.32,.72,0,1)}
 .sec-c{min-height:0;overflow:hidden}
 .sec.is-open .sec-c{animation:secClip 0s .56s forwards}
@@ -834,3 +834,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 /* Parz Select */
 .card-demo--select{background:radial-gradient(90% 80% at 20% 20%,#1d4d3f 0%,transparent 60%),radial-gradient(80% 80% at 85% 85%,#2a2650 0%,transparent 60%),#0b0b0e}
 .card-demo--select .pz-sel{width:min(260px,100%)}
+/* Parz Input */
+.card-demo--input{background:radial-gradient(90% 80% at 80% 15%,#1d3a5c 0%,transparent 60%),radial-gradient(80% 80% at 15% 90%,#3a2450 0%,transparent 60%),#0b0b0e;gap:12px}
+.card-demo--input .pz-in{width:min(260px,100%)}
+.in-limit{align-items:stretch;gap:10px}
+.in-limit>span{font-size:13px}
+.in-limit>.pz-tabs{align-self:flex-start}

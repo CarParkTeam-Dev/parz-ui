@@ -131,7 +131,9 @@
   font:inherit;font-size:14px;font-weight:600;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s}
 .pz-sel-back .pz-sel-chev{transform:rotate(90deg)}
 @media (hover:hover){.pz-sel-layer .pz-sel-back:hover{color:var(--pz-sel-fg)}.pz-sel-back:hover .pz-sel-chev{transform:translateX(-3px) rotate(90deg)}}
-.pz-sel-list{position:relative;flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;outline:0;scrollbar-width:thin;scrollbar-color:var(--pz-sel-hl) transparent}
+.pz-sel-list{position:relative;flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;outline:0;scrollbar-width:none}
+.pz-sel-list::-webkit-scrollbar{display:none}
+.pz-sel-level>.pz-scr{--pz-scr-right:-2px;--pz-scr-dur:var(--pz-sel-dur);--pz-scr-ease:var(--pz-sel-ease)}
 .pz-sel-rows{position:relative;isolation:isolate;box-sizing:border-box;padding:6px}
 .pz-sel-hl{position:absolute;z-index:-1;left:6px;right:6px;top:0;border-radius:14px;background:var(--pz-sel-hl);opacity:0;pointer-events:none;
   transition:transform calc(var(--pz-sel-dur)*.8) var(--pz-sel-ease),height .3s var(--pz-sel-soft),opacity .2s}

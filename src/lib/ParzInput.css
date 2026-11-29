@@ -1,0 +1,147 @@
+/* Parz UI · Parz Input */
+@property --pz-in-fa{syntax:'<length>';inherits:false;initial-value:0px}
+@property --pz-in-w{syntax:'<percentage>';inherits:false;initial-value:130%}
+@property --pz-in-fb{syntax:'<length>';inherits:false;initial-value:0px}
+.pz-in{--pz-in-accent:#6ee7a0;--pz-in-fg:#f4f4f6;--pz-in-sub:rgba(244,244,246,.62);--pz-in-bg:rgba(255,255,255,.08);--pz-in-hover:rgba(255,255,255,.11);
+  --pz-in-err:#ff6b78;--pz-in-drop:rgba(255,255,255,.2);--pz-in-ring:#7aa7ff;
+  --pz-in-ease:cubic-bezier(.34,1.3,.64,1);--pz-in-dur:.5s;--pz-in-soft:cubic-bezier(.32,.72,0,1);--_c:var(--pz-in-accent);
+  display:flex;flex-direction:column;box-sizing:border-box;width:280px;max-width:100%;min-width:0;color:var(--pz-in-fg);font-size:var(--pz-in-fs);line-height:1.35}
+.pz-in.pz-in--light{--pz-in-accent:#12804a;--pz-in-fg:#16161b;--pz-in-sub:rgba(22,22,27,.62);--pz-in-bg:rgba(22,22,27,.06);--pz-in-hover:rgba(22,22,27,.085);
+  --pz-in-err:#cf2438;--pz-in-drop:rgba(22,22,27,.1);--pz-in-ring:#3d6fe0}
+/* размеры те же, что у Parz Select: в форме поля стоят ровно */
+.pz-in--sm{--pz-in-h:36px;--pz-in-fs:13.5px;--pz-in-r:12px;--_up:0px}
+.pz-in--md{--pz-in-h:44px;--pz-in-fs:15px;--pz-in-r:14px;--_up:0px}
+.pz-in--lg{--pz-in-h:52px;--pz-in-fs:16.5px;--pz-in-r:17px;--_up:0px}
+/* на телефоне меньше 16px нельзя — iPhone приблизит страницу */
+@media (pointer:coarse){.pz-in--sm,.pz-in--md{--pz-in-fs:16px}}
+.pz-in--float.pz-in--sm{--pz-in-h:48px;--_up:15px}
+.pz-in--float.pz-in--md{--pz-in-h:56px;--_up:18px}
+.pz-in--float.pz-in--lg{--pz-in-h:64px;--_up:20px}
+.pz-in.is-error{--_c:var(--pz-in-err)}
+.pz-in.is-disabled{opacity:.45}
+.pz-in-label{align-self:flex-start;max-width:100%;margin-bottom:7px;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+
+/* ---------- поле ---------- */
+.pz-in-field{position:relative;isolation:isolate;display:flex;align-items:center;gap:10px;box-sizing:border-box;min-height:var(--pz-in-h);padding:0 14px;border-radius:var(--pz-in-r);
+  background:var(--pz-in-bg);box-shadow:inset 0 0 0 1px transparent;cursor:text;-webkit-tap-highlight-color:transparent;transition:background-color .35s,box-shadow .35s}
+.is-disabled>.pz-in-field{cursor:not-allowed}
+@media (hover:hover){.pz-in:not(.is-disabled)>.pz-in-field:hover{background:var(--pz-in-hover)}}
+/* рамка вырастает пружиной, при ошибке перекрашивается */
+.pz-in-field::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1.5px var(--_c);opacity:0;transform:scale(.97,.86);
+  transition:opacity .25s,box-shadow .3s,transform var(--pz-in-dur) var(--pz-in-ease)}
+.pz-in-field:has(.pz-in-c:focus)::after,.is-error>.pz-in-field::after{opacity:1;transform:none}
+.pz-in-drops{position:absolute;z-index:-1;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.pz-in-drops>i{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,var(--pz-in-drop) 0%,transparent 62%);
+  transform:translate(-50%,-50%) scale(0);animation:pzInDrop .65s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes pzInDrop{60%{opacity:1}to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+
+.pz-in-box{position:relative;flex:1;min-width:0;align-self:stretch;display:flex}
+/* составной селектор — чтобы общие стили полей на странице не перебивали */
+.pz-in .pz-in-box .pz-in-c{flex:1;box-sizing:border-box;width:100%;min-width:0;min-height:0;margin:0;padding:var(--_up) 0 0;border:0;border-radius:0;outline:0;background:none;box-shadow:none;
+  color:inherit;font:inherit;font-size:var(--pz-in-fs);font-weight:500;letter-spacing:inherit;text-align:start;caret-color:var(--_c);-webkit-appearance:none;appearance:none;resize:none}
+/* затенение краёв: --pz-in-fa — начало, --pz-in-fb — конец; появляется, только если там спрятан текст */
+.pz-in .pz-in-box :is(.pz-in-c,.pz-in-gone-e){--_m:0px;--_g:transparent var(--_m),#000 calc(var(--_m) + var(--pz-in-fa)),#000 calc(100% - var(--pz-in-fb)),transparent 100%;
+  -webkit-mask-image:linear-gradient(to right,var(--_g));mask-image:linear-gradient(to right,var(--_g));
+  transition:--pz-in-fa .3s var(--pz-in-soft),--pz-in-fb .3s var(--pz-in-soft)}
+.pz-in :is(.pz-in-c,.pz-in-gone-e).is-fade-a{--pz-in-fa:var(--pz-in-fade,32px)}
+.pz-in :is(.pz-in-c,.pz-in-gone-e).is-fade-b{--pz-in-fb:var(--pz-in-fade,32px)}
+.pz-in .pz-in-c::placeholder{color:var(--pz-in-sub);opacity:1;transition:opacity .25s}
+.pz-in .pz-in-c:disabled{cursor:not-allowed;-webkit-text-fill-color:currentColor;opacity:1}
+/* кнопки браузера убираем — есть свои */
+.pz-in-c::-ms-reveal,.pz-in-c::-ms-clear{display:none}
+.pz-in-c::-webkit-search-cancel-button,.pz-in-c::-webkit-search-decoration,.pz-in-c::-webkit-inner-spin-button,.pz-in-c::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.pz-in-c[type=number]{-moz-appearance:textfield;appearance:textfield}
+/* автозаполнение: без жёлтой или голубой заливки браузера */
+.pz-in .pz-in-c:-webkit-autofill{-webkit-text-fill-color:var(--pz-in-fg);transition:background-color 99999s 99999s}
+
+/* ---------- подпись внутри поля ---------- */
+.pz-in-fl{position:absolute;left:0;right:0;top:0;height:var(--pz-in-h);display:flex;align-items:center;pointer-events:none;color:var(--pz-in-sub);transform-origin:0 50%;
+  transition:transform var(--pz-in-dur) var(--pz-in-ease),color .25s}
+/* запас сверху и снизу — низ букв (g, р, армянские) не режется */
+.pz-in-fl>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-block:.2em;margin-block:-.2em}
+.pz-in-box:has(>:is(.pz-in-c:focus,.pz-in-c:not(:placeholder-shown),.pz-in-c:autofill))>.pz-in-fl,.is-up .pz-in-fl{transform:translateY(calc(var(--pz-in-h)*-.235)) scale(.76)}
+.pz-in-box:has(>.pz-in-c:focus)>.pz-in-fl,.is-error .pz-in-fl{color:var(--_c)}
+/* placeholder виден, только когда подпись ушла наверх */
+.pz-in--float:not(.is-up) .pz-in-c:not(:focus)::placeholder{opacity:0}
+
+.pz-in-affix{flex:none;max-width:45%;padding-top:var(--_up);color:var(--pz-in-sub);font-weight:500;white-space:nowrap}
+.pz-in-affix+.pz-in-box{margin-inline-start:-4px}
+/* уходящий текст тает волной от крестика к началу, в многострочном — снизу вверх вместе со сжатием поля */
+.pz-in-gone{--_to:right;position:absolute;inset:0;overflow:hidden;pointer-events:none;font-weight:500;
+  -webkit-mask-image:linear-gradient(to var(--_to),#000 calc(var(--pz-in-w) - 30%),transparent var(--pz-in-w));mask-image:linear-gradient(to var(--_to),#000 calc(var(--pz-in-w) - 30%),transparent var(--pz-in-w));
+  animation:pzInGone .54s cubic-bezier(.4,0,.3,1) forwards}
+@keyframes pzInGone{55%{opacity:.85}to{--pz-in-w:0%;opacity:0;filter:blur(6px)}}
+.pz-in-gone-e{position:absolute;inset:0;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(to right,var(--_g));mask-image:linear-gradient(to right,var(--_g))}
+.pz-in-gone-t{flex:none;padding-top:var(--_up);white-space:pre}
+.pz-in--multi .pz-in-gone{--_to:bottom}
+.pz-in .pz-in-box textarea~.pz-in-gone>.pz-in-gone-e{align-items:flex-start;-webkit-mask-image:linear-gradient(to bottom,var(--_g));mask-image:linear-gradient(to bottom,var(--_g))}
+.pz-in--multi .pz-in-gone-t{box-sizing:border-box;line-height:1.45;padding-top:calc((var(--pz-in-h) - var(--_up) - 1.45em)/2 + var(--_up));white-space:pre-wrap;overflow-wrap:break-word}
+/* placeholder проявляется, когда старый текст уже растаял */
+.pz-in.is-clearing .pz-in-c::placeholder{opacity:0;transition-duration:0s}
+
+/* ---------- значки и кнопки ---------- */
+:is(.pz-in-ic,.pz-in-own){--_i:var(--pz-in-icon,20px);--ltb-icon:var(--_i);flex:none;display:inline-grid;place-items:center;width:var(--_i);height:var(--_i);font-size:var(--_i);line-height:1}
+.pz-in-ic{color:var(--pz-in-sub);transition:color .25s}
+:is(.pz-in-ic,.pz-in-own) .ltb-icon{display:grid;place-items:center;width:100%;height:100%}
+:is(.pz-in-ic,.pz-in-own) :is(.ltb-ms,.ltb-mi){font-size:inherit}
+:is(.pz-in-ic,.pz-in-own) .ltb-icon>:is(svg,img){display:block;width:100%;height:100%;max-width:none;object-fit:contain}
+:is(.pz-in-ic,.pz-in-own) .ltb-icon>.ltb-s{display:none}
+/* обводка — только у стандартных значков, свои svg не трогаем */
+.pz-in-svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pz-in-ic>.pz-in-svg{width:100%;height:100%}
+.pz-in .pz-in-b{position:relative;flex:none;display:grid;place-items:center;width:30px;height:30px;margin:0 -5px;padding:0;border:0;border-radius:50%;background:none;color:var(--pz-in-sub);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color .2s,color .2s,scale calc(var(--pz-in-dur)*.5) var(--pz-in-ease)}
+.pz-in-b::before{content:'';position:absolute;inset:-7px -3px} /* удобнее попасть пальцем */
+.pz-in .pz-in-b+.pz-in-b{margin-inline-start:-4px}
+@media (hover:hover){.pz-in .pz-in-b:not(:disabled):hover{color:var(--pz-in-fg);background:var(--pz-in-bg)}}
+.pz-in .pz-in-field .pz-in-b:not(:disabled):active{scale:.86;transition-duration:.1s}
+.pz-in .pz-in-b:disabled{cursor:not-allowed}
+.pz-in .pz-in-b:focus-visible{outline:2px solid var(--pz-in-ring);outline-offset:-1px}
+.pz-in .pz-in-x{opacity:0;visibility:hidden;scale:.4;transition:opacity .22s,visibility 0s .3s,background-color .2s,color .2s,scale .3s var(--pz-in-soft)}
+.pz-in .pz-in-x.is-on{opacity:1;visibility:visible;scale:1;transition:opacity .22s,visibility 0s,background-color .2s,color .2s,scale var(--pz-in-dur) var(--pz-in-ease)}
+@keyframes pzInPop{from{opacity:0;transform:scale(.4)}}
+/* перечёркивание глаза дорисовывается, когда пароль виден */
+.pz-in-slash{stroke-dasharray:1 2;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .4s var(--pz-in-soft),opacity .12s .2s}
+.is-on .pz-in-slash{stroke-dashoffset:0;opacity:1;transition-delay:0s}
+.pz-in-ok{color:var(--pz-in-accent);animation:pzInPop var(--pz-in-dur) var(--pz-in-ease)}
+.pz-in-ok .pz-in-svg{stroke-width:2}
+.pz-in-ok .pz-in-svg path{stroke-dasharray:1 2;animation:pzInDraw .5s var(--pz-in-soft) .08s backwards}
+@keyframes pzInDraw{from{stroke-dashoffset:1;opacity:0}}
+
+/* ---------- только чтение ---------- */
+/* без заливки, с тонкой рамкой и замком; текст остаётся чётким — его можно выделить и скопировать */
+.pz-in.is-readonly>.pz-in-field,.pz-in.is-readonly>.pz-in-field:hover{background:transparent;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--pz-in-fg) 20%,transparent);cursor:default}
+.pz-in.is-readonly:not(.is-error){--_c:var(--pz-in-sub)}
+.pz-in.is-readonly .pz-in-box .pz-in-c{cursor:default;caret-color:transparent}
+.pz-in-lock{animation:pzInPop var(--pz-in-dur) var(--pz-in-ease)}
+.pz-in-lock .pz-in-svg{width:18px;height:18px}
+
+/* ---------- многострочное ---------- */
+.pz-in--multi .pz-in-field{align-items:flex-start}
+/* значок и кнопки — по центру первой строки высотой в обычное поле, вровень с подписью в пустом поле; prefix и suffix — вровень с текстом */
+.pz-in--multi .pz-in-field>.pz-in-ic{margin-top:calc((var(--pz-in-h) - var(--_i))/2)}
+.pz-in--multi .pz-in-field>.pz-in-b{margin-top:calc((var(--pz-in-h) - 30px)/2)}
+.pz-in--multi .pz-in-field>.pz-in-affix{margin-top:calc((var(--pz-in-h) - var(--_up))/2 - .675em)}
+.pz-in .pz-in-box textarea.pz-in-c{--_p:calc((var(--pz-in-h) - var(--_up) - 1.45em)/2);display:block;line-height:1.45;padding-block:calc(var(--_p) + var(--_up)) var(--_p);
+  -webkit-mask-image:linear-gradient(to bottom,var(--_g));mask-image:linear-gradient(to bottom,var(--_g));
+  scrollbar-width:none;transition:height var(--_hd,.32s) var(--_he,var(--pz-in-soft)),--pz-in-fa .3s var(--pz-in-soft),--pz-in-fb .3s var(--pz-in-soft);overscroll-behavior:contain}
+/* вместо системной полосы — бегунок Parz, он стоит в промежутке справа и не отнимает ширину у текста */
+.pz-in-c::-webkit-scrollbar{display:none}
+.pz-in-box>.pz-scr{--pz-scr-top:calc(var(--_up) + 8px);--pz-scr-bottom:8px;--pz-scr-right:-9px;--pz-scr-dur:var(--pz-in-dur);--pz-scr-ease:var(--pz-in-ease)}
+/* при прокрутке текст не проходит под подписью */
+.pz-in.pz-in--float .pz-in-box textarea.pz-in-c,.pz-in--float.pz-in--multi .pz-in-box .pz-in-gone-e{--_m:calc(var(--_up) + 3px)}
+
+/* ---------- строка под полем ---------- */
+/* высота раскрывается без замеров: соседние поля не прыгают */
+.pz-in-foot{display:grid;grid-template-rows:0fr;font-size:12.5px;color:var(--pz-in-sub);transition:grid-template-rows .4s var(--pz-in-soft)}
+.pz-in-foot.is-open{grid-template-rows:1fr}
+.pz-in-foot-c{min-height:0;overflow:hidden;display:flex;gap:12px}
+.pz-in-note{flex:1;min-width:0;overflow-wrap:anywhere}
+.pz-in-note>span{display:block;padding:7px 0 .2em;transition:opacity .2s;animation:pzInNote var(--pz-in-dur) var(--pz-in-ease)}
+.pz-in-note>.is-bad{color:var(--pz-in-err)}
+@keyframes pzInNote{from{opacity:0;transform:translateY(-6px)}}
+.pz-in-count{flex:none;display:flex;align-items:baseline;padding:7px 0 .2em;white-space:pre;font-variant-numeric:tabular-nums}
+
+@media (prefers-reduced-motion:reduce){
+  .pz-in *,.pz-in *::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+}

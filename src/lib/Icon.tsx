@@ -102,3 +102,13 @@ function Single({ spec, dual }: { spec: IconSpec; dual?: boolean }) {
     </>
   );
 }
+
+/* строка — адрес картинки, а не имя значка: '/a.svg', './a.png', 'https://…', 'data:image/…', 'assets/a.svg' */
+export const isIconUrl = (s: string) => /^(https?:|blob:|data:image\/|\.{0,2}\/)/i.test(s) || /\.(svg|png|webp|avif|jpe?g|gif)([?#].*)?$/i.test(s);
+/** Значок любого вида. Картинка по адресу показывается через <img>: скрипты внутри svg не выполняются. */
+export function Glyph({ icon }: { icon: IconSpec }) {
+  return typeof icon === 'string' && isIconUrl(icon)
+    ? <span className="ltb-icon"><img src={icon} alt="" draggable={false} /></span>
+    : <Icon icon={icon} />;
+}
+export const hasIcon = (i: IconSpec) => i !== undefined && i !== null && i !== false && i !== '';

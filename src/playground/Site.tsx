@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ParzMenu, AnimoLogo, ParzToggle, ParzCheckbox, ParzSlider, ParzRange, ParzButton, ParzProgress, ParzBadge, ParzVideo, ParzTabs, ParzExpander, ParzDays, ParzAvatar, ParzAvatarGroup, ParzColorPicker, ParzNumberFlow, ParzRuler, ParzTitleTabs, ParzPager, ParzSelect, Icon, type TabItem } from '../lib';
+import { ParzMenu, AnimoLogo, ParzToggle, ParzCheckbox, ParzSlider, ParzRange, ParzButton, ParzProgress, ParzBadge, ParzVideo, ParzTabs, ParzExpander, ParzDays, ParzAvatar, ParzAvatarGroup, ParzColorPicker, ParzNumberFlow, ParzRuler, ParzTitleTabs, ParzPager, ParzSelect, ParzInput, Icon, type TabItem } from '../lib';
 import { MenuEditor, Seg } from './App';
 import { LogoEditor } from './LogoEditor';
 import { ToggleEditor } from './ToggleEditor';
@@ -13,6 +13,7 @@ import { ExpanderEditor } from './ExpanderEditor';
 import { DaysEditor } from './DaysEditor';
 import { AvatarEditor } from './AvatarEditor';
 import { ColorEditor } from './ColorEditor';
+import { InputEditor, useInputLabels } from './InputEditor';
 import { SelectEditor, cityOptions, useSelectLabels } from './SelectEditor';
 import { NumberFlowEditor } from './NumberFlowEditor';
 import { RulerEditor, hhmm } from './RulerEditor';
@@ -81,20 +82,23 @@ import pagerHy from '../../docs/parz-pager.hy.md?raw';
 import selectEn from '../../docs/parz-select.en.md?raw';
 import selectRu from '../../docs/parz-select.ru.md?raw';
 import selectHy from '../../docs/parz-select.hy.md?raw';
+import inputEn from '../../docs/parz-input.en.md?raw';
+import inputRu from '../../docs/parz-input.ru.md?raw';
+import inputHy from '../../docs/parz-input.hy.md?raw';
 import changesEn from '../../CHANGELOG.md?raw';
 import changesRu from '../../CHANGELOG.ru.md?raw';
 import changesHy from '../../CHANGELOG.hy.md?raw';
 import pkg from '../../package.json';
 
-type Page = 'home' | 'components' | 'menu' | 'animo' | 'toggle' | 'check' | 'button' | 'progress' | 'badge' | 'video' | 'slider' | 'range' | 'tabs' | 'expander' | 'days' | 'avatar' | 'color' | 'flow' | 'ruler' | 'titletabs' | 'pager' | 'select' | 'brand' | 'changelog';
-type Cmp = 'menu' | 'animo' | 'toggle' | 'check' | 'button' | 'progress' | 'badge' | 'video' | 'slider' | 'range' | 'tabs' | 'expander' | 'days' | 'avatar' | 'color' | 'flow' | 'ruler' | 'titletabs' | 'pager' | 'select';
-const CMP_TITLE: Record<Cmp, string> = { menu: 'Parz Menu', animo: 'AnimoLogo', toggle: 'Parz Toggle', check: 'Parz Checkbox', button: 'Parz Button', progress: 'Parz Progress', badge: 'Parz Badge', video: 'Parz Video', slider: 'Parz Slider', range: 'Parz Range', tabs: 'Parz Tabs', expander: 'Parz Expander', days: 'Parz Days', avatar: 'Parz Avatar', color: 'Parz Color Picker', flow: 'Parz Number Flow', ruler: 'Parz Ruler', titletabs: 'Parz Title Tabs', pager: 'Parz Pager', select: 'Parz Select' };
+type Page = 'home' | 'components' | 'menu' | 'animo' | 'toggle' | 'check' | 'button' | 'progress' | 'badge' | 'video' | 'slider' | 'range' | 'tabs' | 'expander' | 'days' | 'avatar' | 'color' | 'flow' | 'ruler' | 'titletabs' | 'pager' | 'select' | 'input' | 'brand' | 'changelog';
+type Cmp = 'menu' | 'animo' | 'toggle' | 'check' | 'button' | 'progress' | 'badge' | 'video' | 'slider' | 'range' | 'tabs' | 'expander' | 'days' | 'avatar' | 'color' | 'flow' | 'ruler' | 'titletabs' | 'pager' | 'select' | 'input';
+const CMP_TITLE: Record<Cmp, string> = { menu: 'Parz Menu', animo: 'AnimoLogo', toggle: 'Parz Toggle', check: 'Parz Checkbox', button: 'Parz Button', progress: 'Parz Progress', badge: 'Parz Badge', video: 'Parz Video', slider: 'Parz Slider', range: 'Parz Range', tabs: 'Parz Tabs', expander: 'Parz Expander', days: 'Parz Days', avatar: 'Parz Avatar', color: 'Parz Color Picker', flow: 'Parz Number Flow', ruler: 'Parz Ruler', titletabs: 'Parz Title Tabs', pager: 'Parz Pager', select: 'Parz Select', input: 'Parz Input' };
 const isCmp = (p: Page): p is Cmp => p in CMP_TITLE;
 type View = 'editor' | 'docs';
 type Route = { page: Page; view: View };
 export type Go = (p: Page, v?: View) => void;
 export type { Page, Lang };
-const SLUG: Record<Page, string> = { home: '', components: 'components', menu: 'parz-menu', animo: 'animologo', toggle: 'parz-toggle', check: 'parz-checkbox', button: 'parz-button', progress: 'parz-progress', badge: 'parz-badge', video: 'parz-video', slider: 'parz-slider', range: 'parz-range', tabs: 'parz-tabs', expander: 'parz-expander', days: 'parz-days', avatar: 'parz-avatar', color: 'parz-color-picker', flow: 'parz-number-flow', ruler: 'parz-ruler', titletabs: 'parz-title-tabs', pager: 'parz-pager', select: 'parz-select', brand: 'brand', changelog: 'changelog' };
+const SLUG: Record<Page, string> = { home: '', components: 'components', menu: 'parz-menu', animo: 'animologo', toggle: 'parz-toggle', check: 'parz-checkbox', button: 'parz-button', progress: 'parz-progress', badge: 'parz-badge', video: 'parz-video', slider: 'parz-slider', range: 'parz-range', tabs: 'parz-tabs', expander: 'parz-expander', days: 'parz-days', avatar: 'parz-avatar', color: 'parz-color-picker', flow: 'parz-number-flow', ruler: 'parz-ruler', titletabs: 'parz-title-tabs', pager: 'parz-pager', select: 'parz-select', input: 'parz-input', brand: 'brand', changelog: 'changelog' };
 const DOCS: Record<Cmp, Record<Lang, string>> = {
   menu: { en: menuEn, ru: menuRu, hy: menuHy },
   animo: { en: logoEn, ru: logoRu, hy: logoHy },
@@ -115,7 +119,8 @@ const DOCS: Record<Cmp, Record<Lang, string>> = {
   ruler: { en: rulerEn, ru: rulerRu, hy: rulerHy },
   titletabs: { en: ttEn, ru: ttRu, hy: ttHy },
   pager: { en: pagerEn, ru: pagerRu, hy: pagerHy },
-  select: { en: selectEn, ru: selectRu, hy: selectHy }
+  select: { en: selectEn, ru: selectRu, hy: selectHy },
+  input: { en: inputEn, ru: inputRu, hy: inputHy }
 };
 const LANG_KEY = 'ltb-lang';
 const WIDE_KEY = 'pz-wide';
@@ -170,6 +175,8 @@ const INDEX: Omit<Hit, 'sub'>[] = [
   { page: 'ruler', view: 'docs', title: 'Parz Ruler', icon: 'description', words: 'parz ruler docs props api документация пропсы шкала սանդղակ փաստաթղթեր' },
   { page: 'select', view: 'editor', title: 'Parz Select', icon: 'arrow_drop_down_circle', words: 'parz select dropdown combobox picker list options search subselect nested submenu bottom sheet form селект выпадающий список выбор варианты поиск вложенный подменю панель снизу форма ընտրել ընտրություն ցանկ տարբերակներ որոնում ներդրված ձև' },
   { page: 'select', view: 'docs', title: 'Parz Select', icon: 'description', words: 'parz select dropdown docs props api документация пропсы селект выпадающий список ընտրել ցանկ փաստաթղթեր' },
+  { page: 'input', view: 'editor', title: 'Parz Input', icon: 'input', words: 'parz input text field textarea password email search number floating label form counter инпут поле ввода текст пароль почта многострочное подпись форма счётчик մուտքագրում դաշտ տեքստ գաղտնաբառ փոստ ձև' },
+  { page: 'input', view: 'docs', title: 'Parz Input', icon: 'description', words: 'parz input field docs props api документация пропсы поле ввода դաշտ փաստաթղթեր' },
   { page: 'changelog', view: 'editor', title: 'Changelog', icon: 'history', words: 'changelog what is new whats new release releases update version history что нового изменения обновление версия выпуск история ինչ նոր կա փոփոխություններ թարմացում տարբերակ' },
   { page: 'brand', view: 'editor', title: 'Parz UI', icon: 'palette', words: 'parz logos brand svg zip pack логотипы бренд логопак լոգոներ' }
 ];
@@ -318,7 +325,7 @@ export function Site({ extras = {} }: { extras?: SiteExtras }) {
               </div>
             </div>
             {v === 'editor'
-              ? (page === 'menu' ? <MenuEditor lang={lang} /> : page === 'animo' ? <LogoEditor /> : page === 'toggle' ? <ToggleEditor /> : page === 'check' ? <CheckboxEditor /> : page === 'button' ? <ButtonEditor /> : page === 'progress' ? <ProgressEditor /> : page === 'badge' ? <BadgeEditor /> : page === 'video' ? <VideoEditor /> : page === 'tabs' ? <TabsEditor /> : page === 'expander' ? <ExpanderEditor /> : page === 'days' ? <DaysEditor /> : page === 'avatar' ? <AvatarEditor /> : page === 'color' ? <ColorEditor /> : page === 'flow' ? <NumberFlowEditor /> : page === 'ruler' ? <RulerEditor /> : page === 'titletabs' ? <TitleTabsEditor /> : page === 'pager' ? <PagerEditor /> : page === 'select' ? <SelectEditor /> : <SliderEditor key={page} kind={page as 'slider' | 'range'} />)
+              ? (page === 'menu' ? <MenuEditor lang={lang} /> : page === 'animo' ? <LogoEditor /> : page === 'toggle' ? <ToggleEditor /> : page === 'check' ? <CheckboxEditor /> : page === 'button' ? <ButtonEditor /> : page === 'progress' ? <ProgressEditor /> : page === 'badge' ? <BadgeEditor /> : page === 'video' ? <VideoEditor /> : page === 'tabs' ? <TabsEditor /> : page === 'expander' ? <ExpanderEditor /> : page === 'days' ? <DaysEditor /> : page === 'avatar' ? <AvatarEditor /> : page === 'color' ? <ColorEditor /> : page === 'flow' ? <NumberFlowEditor /> : page === 'ruler' ? <RulerEditor /> : page === 'titletabs' ? <TitleTabsEditor /> : page === 'pager' ? <PagerEditor /> : page === 'select' ? <SelectEditor /> : page === 'input' ? <InputEditor /> : <SliderEditor key={page} kind={page as 'slider' | 'range'} />)
               : <main className="docs page"><Markdown key={lang + page} source={DOCS[page][lang]} /></main>}
           </div>
         )}
@@ -397,7 +404,7 @@ function Skeleton({ route }: { route: Route }) {
 type Cat = 'nav' | 'forms' | 'feedback' | 'media' | 'brand';
 type Entry = { id: Cmp; title: string; cat: Cat; desc: string; tags: string[]; demo: (lang: Lang) => ReactNode };
 /* кто поддерживает ParzProvider — у них на карточке метка, в каталоге фильтр */
-export const PROVIDER = new Set<Cmp>(['days', 'avatar', 'color', 'flow', 'ruler', 'titletabs', 'pager', 'select']);
+export const PROVIDER = new Set<Cmp>(['days', 'avatar', 'color', 'flow', 'ruler', 'titletabs', 'pager', 'select', 'input']);
 /* категории каталога: у каждого компонента одна */
 const CATS: [Cat, string][] = [['nav', 'Навигация'], ['forms', 'Формы'], ['feedback', 'Статус'], ['media', 'Медиа'], ['brand', 'Бренд']];
 function MenuDemo({ lang }: { lang: Lang }) {
@@ -591,6 +598,15 @@ function ColorDemo({ lang }: { lang: Lang }) {
     </div>
   );
 }
+function InputDemo({ lang }: { lang: Lang }) {
+  const labels = useInputLabels();
+  return (
+    <div className="card-demo card-demo--input">
+      <ParzInput label={tr(lang, 'Имя')} labelPosition="floating" icon="ms:person" clearable labels={labels} autoComplete="off" />
+      <ParzInput label={tr(lang, 'Пароль')} labelPosition="floating" type="password" icon="ms:lock" labels={labels} autoComplete="new-password" />
+    </div>
+  );
+}
 function SelectDemo({ lang }: { lang: Lang }) {
   const [v, setV] = useState<string | null>(null);
   const labels = useSelectLabels();
@@ -710,6 +726,11 @@ export const CATALOG: Entry[] = [
     id: 'select', title: 'Parz Select', cat: 'forms', tags: ['Forms', 'Dropdown', 'Motion'],
     desc: 'Выбор из списка с поиском и вложенными списками. Окно вырастает из поля и всегда целиком на экране, а на телефоне список выезжает снизу.',
     demo: lang => <SelectDemo lang={lang} />
+  },
+  {
+    id: 'input', title: 'Parz Input', cat: 'forms', tags: ['Forms', 'Text', 'Motion'],
+    desc: 'Поле ввода, где подпись перетекает наверх, очищенный текст тает волной, а ошибка плавно сменяет подсказку. Есть показ пароля, счётчик и поле на много строк.',
+    demo: lang => <InputDemo lang={lang} />
   }
 ];
 export function ComponentCard({ e, lang, go, i, reveal }: { e: Entry; lang: Lang; go: Go; i: number; reveal?: boolean }) {

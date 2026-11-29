@@ -13,6 +13,7 @@ npm update @carparkteam/parz-ui
 ## Unreleased
 
 ### Added
+- **Parz Input** — new component: a text field whose label springs up and whose border gently grows; an error shakes the field and smoothly replaces the hint. Optional and set by props: a label above or inside (`label`, `labelPosition`), `placeholder`, `hint`, `error`, `success`, `readOnly`, a clear button (`clearable`), password reveal (`revealable`, on by default), a counter (`showCount`), a multiline field that grows with the text (`multiline`, `rows`, `maxRows`, `maxHeight`), `prefix` / `suffix`, icons including your own SVG (`icon`, `iconEnd`, `icons`). Regular field attributes and `ref` work; dark and light themes. Supports `ParzProvider`.
 - **Parz Select** — new component: a select whose popover grows out of the field, picks the side with more room and always stays fully on screen; on narrow screens the list slides up as a bottom sheet you can drag down to close. Optional and set by props: search across all levels (`searchable`), `placeholder`, nested lists (`options` inside an option, `subselect`), captions (`label`, `hint`, `error`, `description`, `showDescriptions`), `showPath`, `clearable`. Icons: options take your own SVG, an image URL, Material or built-in icons (`icon`); Select’s own arrow, check, magnifier and other icons can be replaced (`icons`). Keyboard, `name` for forms, dark and light themes. Supports `ParzProvider`.
 
 ### Fixed
