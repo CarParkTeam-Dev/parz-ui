@@ -89,7 +89,7 @@ const [city, setCity] = useState<string | null>(null);
 | Material Icons | `icon: 'mi:home'` или `'mi:home:round'` | Цвет текста |
 | Встроенный значок | `icon: 'pin'` | Цвет текста |
 
-Имена для `ms:` и `mi:` есть в [каталоге Google Fonts](https://fonts.google.com/icons). Если такие значки используются, Select сам подключит нужный шрифт с Google Fonts. Для SVG, картинок и встроенных значков он не нужен. Имена встроенных значков — ключи `BUILTIN_ICONS` из библиотеки.
+Имена для `ms:` и `mi:` есть в [каталоге Google Fonts](https://fonts.google.com/icons). Если такие значки используются, Select сам подключит нужный шрифт с Google Fonts, а если вы уже подключили его, второй раз загружать не будет. Для SVG, картинок и встроенных значков он не нужен. Имена встроенных значков — ключи `BUILTIN_ICONS` из библиотеки.
 
 ```tsx
 import cityIcon from './city.svg'; // в Vite это адрес файла

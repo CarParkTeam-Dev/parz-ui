@@ -1,6 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type KeyboardEvent as RKeyboardEvent, type PointerEvent as RPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
-import { Icon, loadMaterialFont, parseIcon, type IconSpec } from './Icon';
+import { Icon, ensureIconFont, parseIcon, type IconSpec } from './Icon';
 import { parzSpringCss, useParzMotion, type ParzMotionPreset } from './ParzProvider';
 import './ParzSelect.css';
 
@@ -164,15 +164,15 @@ export function ParzSelect(p: ParzSelectProps) {
   const uid = useId();
   const id = p.id ?? uid;
 
-  // шрифт Material нужен, только если такие значки есть; подключаем его сами, как Parz Menu
+  // шрифт Material нужен, только если такие значки есть; загружаем заранее, до открытия списка
   const ic = p.icons ?? {};
   const fonts = [...new Set([...optionIcons(p.options), ...Object.values(ic)].flatMap(i => {
     if (typeof i !== 'string' || isUrl(i)) return [];
     const x = parseIcon(i);
-    return x.kind === 'ms' || x.kind === 'mi' ? [`${x.kind}:${x.style}`] : [];
+    return x.kind === 'ms' || x.kind === 'mi' ? [`${x.kind}:font:${x.style}`] : [];
   }))].sort().join(' ');
   useEffect(() => {
-    for (const f of fonts ? fonts.split(' ') : []) { const [k, style] = f.split(':'); loadMaterialFont(k as 'ms' | 'mi', style); }
+    for (const f of fonts ? fonts.split(' ') : []) ensureIconFont(f);
   }, [fonts]);
 
   /* ---------- значение ---------- */

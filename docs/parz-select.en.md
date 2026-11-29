@@ -89,7 +89,7 @@ const [city, setCity] = useState<string | null>(null);
 | Material Icons | `icon: 'mi:home'` or `'mi:home:round'` | Text color |
 | Built-in icon | `icon: 'pin'` | Text color |
 
-Find names for `ms:` and `mi:` in the [Google Fonts catalog](https://fonts.google.com/icons). When such icons are used, Select loads the font it needs from Google Fonts. SVGs, images and built-in icons don’t need it. Built-in names are the keys of `BUILTIN_ICONS`, exported by the library.
+Find names for `ms:` and `mi:` in the [Google Fonts catalog](https://fonts.google.com/icons). When such icons are used, Select loads the font it needs from Google Fonts, unless you already load it yourself. SVGs, images and built-in icons don’t need it. Built-in names are the keys of `BUILTIN_ICONS`, exported by the library.
 
 ```tsx
 import cityIcon from './city.svg'; // in Vite this is the file URL

@@ -1,4 +1,4 @@
-import { isValidElement, type ReactNode } from 'react';
+import { isValidElement, useEffect, type ReactNode } from 'react';
 import { BUILTIN_ICONS } from './icons';
 
 /**
@@ -38,6 +38,24 @@ export function loadMaterialFont(kind: 'ms' | 'mi', style = kind === 'ms' ? 'rou
   document.head.appendChild(l);
 }
 
+/** Загружает шрифт значка, если на странице его ещё нет. Шрифт, который подключил сам разработчик
+ *  (ссылкой, через @font-face или со своего сервера), не дублируем и не подменяем. */
+export function ensureIconFont(spec: IconSpec) {
+  if (typeof document === 'undefined') return;
+  const p = parseIcon(spec);
+  if (p.kind !== 'ms' && p.kind !== 'mi') return;
+  const style = p.kind === 'ms' ? MS_STYLES[p.style] : MI_STYLES[p.style];
+  const family = `Material ${p.kind === 'ms' ? 'Symbols' : 'Icons'}${style ? ' ' + style : ''}`;
+  let found = false;
+  document.fonts?.forEach(f => { if (f.family.replace(/["']/g, '') === family) found = true; });
+  // ссылка на Google Fonts уже есть, но её стили могли ещё не загрузиться
+  if (!found) found = Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel~="stylesheet"][href*="fonts.googleapis.com"]')).some(l => {
+    const names = new URL(l.href).searchParams;
+    return names.getAll('family').some(v => v.split('|').some(n => n.split(':')[0] === family));
+  });
+  if (!found) loadMaterialFont(p.kind, p.style);
+}
+
 /** Шрифт-класс, который ждёт Google Fonts для каждого стиля. */
 const msClass = (s: MsStyle) => 'material-symbols-' + s;
 const miClass = (s: MiStyle) => (s === 'filled' ? 'material-icons' : 'material-icons-' + s);
@@ -67,6 +85,8 @@ export function Icon({ icon, activeIcon }: { icon: IconSpec; activeIcon?: IconSp
 }
 
 function Single({ spec, dual }: { spec: IconSpec; dual?: boolean }) {
+  const font = typeof spec === 'string' ? spec : '';
+  useEffect(() => { if (font) ensureIconFont(font); }, [font]);
   const p = parseIcon(spec);
   if (p.kind === 'node') return <>{isValidElement(spec) || spec != null ? spec : null}</>;
   if (p.kind === 'ms') return <span className={`${msClass(p.style)} ltb-ms`} aria-hidden="true">{p.name}</span>;
