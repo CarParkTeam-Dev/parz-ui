@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type KeyboardEvent as RKeyboardEvent, type PointerEvent as RPointerEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { Glyph, ensureIconFont, hasIcon, isIconUrl, parseIcon, type IconSpec } from './Icon';
+import { lockScroll, useNarrow } from './overlay';
 import { parzSpringCss, useParzMotion, type ParzMotionPreset } from './ParzProvider';
 import { ScrollThumb } from './ScrollThumb';
 import './ParzSelect.css';
@@ -125,18 +126,6 @@ const matches = (q: string, o: ParzSelectOption, path: ParzSelectOption[]) => {
   const text = norm([o.label, o.description, o.keywords, ...path.map(x => `${x.label} ${x.keywords ?? ''}`)].filter(Boolean).join(' '));
   return norm(q).split(/\s+/).every(w => text.includes(w));
 };
-
-function useNarrow(width: number) {
-  const q = `(max-width:${width}px)`;
-  const [v, setV] = useState(() => typeof matchMedia !== 'undefined' && matchMedia(q).matches);
-  useEffect(() => {
-    const m = matchMedia(q), on = () => setV(m.matches);
-    on();
-    m.addEventListener('change', on);
-    return () => m.removeEventListener('change', on);
-  }, [q]);
-  return v;
-}
 
 /** Свой значок, если он задан, иначе стандартный. */
 const own = (icon: IconSpec | undefined, cls: string, base: ReactNode) =>
@@ -313,11 +302,7 @@ export function ParzSelect(p: ParzSelectProps) {
   // под панелью снизу страница не прокручивается и не сдвигается из-за пропавшей полосы прокрутки
   useEffect(() => {
     if (!open || !sheet) return;
-    const s = document.documentElement.style, was = [s.overflow, s.paddingRight];
-    const bar = window.innerWidth - document.documentElement.clientWidth;
-    s.overflow = 'hidden';
-    if (bar > 0) s.paddingRight = `${bar}px`;
-    return () => { [s.overflow, s.paddingRight] = was; };
+    return lockScroll();
   }, [open, sheet]);
 
   // фокус: в поиск, а на сенсорном экране — в список, чтобы клавиатура не выскакивала сама

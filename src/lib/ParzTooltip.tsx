@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { ScrollThumb } from './ScrollThumb';
 import { parzSpringCss, useParzMotion, type ParzMotionPreset } from './ParzProvider';
 import { tipLayer, type TipOptions, type TipOwner } from './tooltipLayer';
+import './surface.css';
 import './ParzTooltip.css';
 
 export type ParzTooltipSide = 'top' | 'bottom' | 'left' | 'right';
@@ -121,7 +122,7 @@ function Details({ d, theme, labels: L, titleId, squish, onClose }: { d: ParzToo
         <div className="pz-tip-di">
           {d.title != null && <div className="pz-tip-title" id={titleId}>{d.title}</div>}
           {d.text != null && <div className="pz-tip-txt">{d.text}</div>}
-          {d.content != null && <div className="pz-tip-slot">{typeof d.content === 'function' ? d.content({ theme, close: onClose }) : d.content}</div>}
+          {d.content != null && <div className={`pz-tip-slot pz-on-${theme}`}>{typeof d.content === 'function' ? d.content({ theme, close: onClose }) : d.content}</div>}
           {d.copy && (
             <div className="pz-tip-copy">
               <span ref={value} className="pz-tip-val">{d.copy}</span>

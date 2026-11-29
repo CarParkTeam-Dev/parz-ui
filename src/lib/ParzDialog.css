@@ -1,0 +1,88 @@
+/* Parz UI · Parz Dialog */
+.pz-dlg{--pz-dlg-bg:#1c1c22;--pz-dlg-fg:#f4f4f6;--pz-dlg-sub:rgba(244,244,246,.68);--pz-dlg-hover:rgba(255,255,255,.1);--pz-dlg-ring:#7aa7ff;--pz-dlg-err:#ff6b78;--pz-dlg-scrim:0 0 0;--pz-dlg-dim:.5;
+  --pz-dlg-sh:0 30px 70px -20px rgba(0,0,0,.7),0 0 0 1px rgba(127,127,140,.2),inset 0 1px 0 rgba(255,255,255,.08);
+  position:fixed;inset:0;z-index:1000;pointer-events:none;color:var(--pz-dlg-fg);font-size:15px;line-height:1.5}
+.pz-dlg--light{--pz-dlg-bg:#fff;--pz-dlg-fg:#16161b;--pz-dlg-sub:rgba(22,22,27,.68);--pz-dlg-hover:rgba(22,22,27,.07);--pz-dlg-ring:#3d6fe0;--pz-dlg-err:#cf2438;--pz-dlg-scrim:16 16 24;--pz-dlg-dim:.4;
+  --pz-dlg-sh:0 30px 70px -24px rgba(20,20,40,.45),0 0 0 1px rgba(22,22,27,.08)}
+.pz-dlg.is-open{pointer-events:auto}
+.pz-dlg-scrim{position:fixed;inset:0;background:rgb(var(--pz-dlg-scrim)/var(--pz-dlg-dim));opacity:0;touch-action:none;will-change:opacity;transition:opacity .3s}
+/* сила размытия не анимируется — проявляется готовый размытый слой: так легче для видеокарты */
+.is-blur>.pz-dlg-scrim{-webkit-backdrop-filter:blur(var(--pz-dlg-blur));backdrop-filter:blur(var(--pz-dlg-blur))}
+.is-open>.pz-dlg-scrim{opacity:1}
+/* видимая часть экрана; место и размер ставит ParzDialog.tsx */
+.pz-dlg-pos{position:fixed;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:16px;pointer-events:none}
+.pz-dlg-panel{position:relative;box-sizing:border-box;display:flex;flex-direction:column;max-width:100%;max-height:100%;min-width:0;overflow:hidden;outline:0;
+  border-radius:26px;background:var(--pz-dlg-bg);box-shadow:var(--pz-dlg-sh);will-change:transform,opacity;backface-visibility:hidden}
+/* фокус на самом окне — без рамки, даже если её рисуют общие стили страницы */
+.pz-dlg .pz-dlg-panel:is(:focus,:focus-visible){outline:0}
+.is-open .pz-dlg-panel{pointer-events:auto}
+
+/* окно вырастает пружиной из места нажатия */
+.is-window .pz-dlg-panel{opacity:0;transform:scale(.8);transform-origin:var(--pz-dlg-o,50% 50%);
+  transition:opacity .2s cubic-bezier(.4,0,1,1),transform .28s cubic-bezier(.4,0,1,1)}
+.is-window.is-open .pz-dlg-panel{opacity:1;transform:none;transition:opacity .2s cubic-bezier(.2,0,0,1),transform var(--pz-dlg-dur,.5s) var(--pz-dlg-ease,cubic-bezier(.34,1.3,.64,1))}
+
+
+/* панель снизу; 40px под нижним краем: когда пружина перелетает вверх, под панелью не видно щели */
+.is-sheet .pz-dlg-pos{align-items:flex-end;padding:20px 0 0;overflow:clip}
+.is-sheet .pz-dlg-panel{max-height:calc(100% + 40px);margin-bottom:-40px;padding-bottom:calc(40px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;
+  transform:translateY(105%);transition:transform .32s cubic-bezier(.4,0,.8,.4)}
+.is-sheet.is-open .pz-dlg-panel{transform:translateY(var(--pz-dlg-dy,0px));transition:transform var(--pz-dlg-dur,.5s) var(--pz-dlg-ease,cubic-bezier(.34,1.3,.64,1))}
+.is-sheet.is-open.is-drag .pz-dlg-panel{transition:none}
+
+/* ---------- верх ---------- */
+.pz-dlg-top{position:relative;flex:none;display:flex;align-items:flex-start;gap:10px;padding:20px 14px 4px 22px}
+.is-sheet .pz-dlg-top{padding-top:24px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+/* крестик слева, заголовок сразу за ним */
+.is-close-start .pz-dlg-top{flex-direction:row-reverse;gap:4px;padding-inline:12px 22px}
+.is-sheet.is-drag .pz-dlg-top{cursor:grabbing}
+.pz-dlg-top.is-bare{justify-content:flex-end;min-height:18px;padding-block:12px 0}
+.is-sheet .pz-dlg-top.is-bare{padding-top:20px}
+.pz-dlg-grab{position:absolute;top:8px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:9px;background:currentColor;opacity:.36;
+  transition:width var(--pz-dlg-dur) var(--pz-dlg-ease),margin var(--pz-dlg-dur) var(--pz-dlg-ease)}
+.is-drag .pz-dlg-grab{width:50px;margin-left:-25px}
+.pz-dlg-heads{flex:1;min-width:0}
+.pz-dlg-note{padding-bottom:2px;font-size:14px;line-height:1.4;color:var(--pz-dlg-sub);overflow-wrap:anywhere}
+.pz-dlg-title{padding:2px 0;font-size:19px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+.pz-dlg .pz-dlg-x{flex:none;display:grid;place-items:center;width:40px;height:40px;margin:-6px 0 -8px;padding:0;border:0;border-radius:50%;background:none;color:var(--pz-dlg-sub);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background-color .2s,color .2s,scale calc(var(--pz-dlg-dur)*.5) var(--pz-dlg-ease)}
+.pz-dlg-x svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+@media (hover:hover){.pz-dlg .pz-dlg-x:hover{background:var(--pz-dlg-hover);color:var(--pz-dlg-fg)}}
+.pz-dlg .pz-dlg-x:active{scale:.86;transition-duration:.1s}
+.pz-dlg .pz-dlg-x:focus-visible{outline:2px solid var(--pz-dlg-ring);outline-offset:-2px}
+
+/* ---------- содержимое и низ ---------- */
+.pz-dlg-mid{position:relative;flex:0 1 auto;min-height:0;display:flex;flex-direction:column}
+.pz-dlg-scroll{min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}
+.pz-dlg-scroll{isolation:isolate}
+/* мягкие края прокрутки. Это слои поверх содержимого, а не маска: маска перерисовывалась бы при каждой прокрутке */
+.pz-dlg-mid::before,.pz-dlg-mid::after{content:'';position:absolute;z-index:1;left:0;right:0;height:40px;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:linear-gradient(var(--_to),var(--pz-dlg-bg),color-mix(in srgb,var(--pz-dlg-bg) 74%,transparent) 30%,color-mix(in srgb,var(--pz-dlg-bg) 26%,transparent) 68%,transparent)}
+.pz-dlg-mid::before{top:0;--_to:to bottom}
+.pz-dlg-mid::after{bottom:0;--_to:to top}
+.pz-dlg-mid[data-pz-up]::before,.pz-dlg-mid[data-pz-down]::after{opacity:1}
+.pz-dlg-scroll::-webkit-scrollbar{display:none}
+.pz-dlg-mid>.pz-scr{--pz-scr-right:2px;--pz-scr-dur:var(--pz-dlg-dur);--pz-scr-ease:var(--pz-dlg-ease)}
+.pz-dlg-body{display:flow-root;padding:12px 22px 22px;overflow-wrap:anywhere}
+.pz-dlg-panel>.pz-dlg-mid:first-child .pz-dlg-body{padding-top:22px}
+.pz-dlg-foot{flex:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padding:2px 22px 22px}
+.pz-dlg-foot>*{max-width:100%}
+.is-sheet .pz-dlg-foot>*{flex:1 1 130px}
+
+
+/* содержимое до самых краёв */
+.is-flush .pz-dlg-panel .pz-dlg-body{padding:0}
+.is-flush .pz-dlg-foot{padding-top:16px}
+.is-flush .pz-dlg-top:not(.is-bare){padding-bottom:16px}
+
+/* alert, confirm и prompt */
+.pz-dlg-ask{display:flex;flex-direction:column;gap:14px}
+.pz-dlg-msg{color:var(--pz-dlg-sub);white-space:pre-line}
+.pz-dlg-msg.is-main{color:inherit}
+.pz-dlg-fail{color:var(--pz-dlg-err);font-size:14px;animation:pzDlgIn var(--pz-dlg-dur) var(--pz-dlg-ease)}
+@keyframes pzDlgIn{from{opacity:0;transform:translateY(-6px)}}
+
+@media (prefers-reduced-motion:reduce){
+  .pz-dlg,.pz-dlg-scrim,.pz-dlg .pz-dlg-panel,.pz-dlg-grab,.pz-dlg .pz-dlg-x{transition-duration:.01ms!important}
+  .pz-dlg-fail{animation:none}
+}

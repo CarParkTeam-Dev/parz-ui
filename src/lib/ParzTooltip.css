@@ -28,6 +28,7 @@
 .pz-tip.is-pinned .pz-tip-b{pointer-events:auto;border-radius:18px}
 .pz-tip .pz-tip-b{transition:background-color .25s,border-radius .35s}
 .pz-tip-c--rich{display:flex;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);padding:0;text-align:start;font-weight:400;outline:0;cursor:auto}
+.pz-tip .pz-tip-c--rich:is(:focus,:focus-visible){outline:0}
 .pz-tip-c.is-out{pointer-events:none}
 .pz-tip-d{flex:1;min-width:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}
 .pz-tip-d::-webkit-scrollbar{display:none}
@@ -40,24 +41,6 @@
 .pz-tip-slot{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0;padding-block:4px;font-size:14px}
 .pz-tip-slot>*{max-width:100%}
 .pz-tip-slot>.pz-ex{align-self:stretch}
-/* тёмная карточка: дорожки светлее обычного, иначе сливаются с ней */
-.pz-tip--light .pz-tip-slot .pz-tg{--pz-tg-track:#42424c}
-.pz-tip--light .pz-tip-slot .pz-sl{--pz-sl-track:#3a3a43}
-.pz-tip--light .pz-tip-slot .pz-tabs{--pz-tabs-bg:#2b2b33}
-.pz-tip--light .pz-tip-slot .pz-cb:not(.is-invalid){--pz-cb-border:#6a6a76}
-/* светлая карточка: цвета для компонентов без своей темы. Цвета из их пропсов важнее;
-   галочка и текст кнопки подбираются только к нашему акценту — к своему разработчик выбирает сам */
-.pz-tip:not(.pz-tip--light) .pz-tip-slot .pz-cb{--pz-cb-border:#8b8b96}
-.pz-tip:not(.pz-tip--light) .pz-tip-slot .pz-cb:not(.is-invalid,[style*="--pz-cb-accent"]){--pz-cb-accent:#12804a;--pz-cb-check:#fff}
-.pz-tip:not(.pz-tip--light) .pz-tip-slot .pz-tg{--pz-tg-accent:#12804a;--pz-tg-track:#c4c5ce}
-.pz-tip:not(.pz-tip--light) .pz-tip-slot .pz-sl{--pz-sl-accent:#12804a;--pz-sl-track:#d5d6dd;--pz-sl-ring:#f3f4f7;--pz-sl-tip-bg:#16161b;--pz-sl-tip-fg:#fff}
-.pz-tip:not(.pz-tip--light) .pz-tip-slot .pz-pg{--pz-pg-accent:#12804a;--pz-pg-success:#12804a;--pz-pg-track:rgba(22,22,27,.1)}
-.pz-tip:not(.pz-tip--light) .pz-tip-slot .pz-btn:not([style*="--pz-btn-accent"]){--pz-btn-accent:#12804a}
-.pz-tip:not(.pz-tip--light) .pz-tip-slot .pz-btn--solid:not([style*="--pz-btn-accent"],[style*="--pz-btn-fg"]){--pz-btn-fg:#fff}
-.pz-tip:not(.pz-tip--light) .pz-tip-slot .pz-tabs{--pz-tabs-bg:#e2e3ea;--pz-tabs-fg:#5c5c66;--pz-tabs-on:#111114;--pz-tabs-ring:#3d6fe0;--pz-tabs-sh:0 0 0 .5px rgba(0,0,0,.06),0 3px 8px rgba(0,0,0,.1);
-  --pz-tabs-menu-bg:#fff;--pz-tabs-menu-fg:#16161b;--pz-tabs-menu-hover:rgba(0,0,0,.05)}
-.pz-tip:not(.pz-tip--light) .pz-tip-slot .pz-ex{--pz-ex-fg:#16161b;--pz-ex-chev:#5c5c66;--pz-ex-line:#d5d6dd;--pz-ex-ring:#3d6fe0}
-.pz-tip:not(.pz-tip--light) .pz-tip-slot .pz-ex--card{--pz-ex-bg:#fff;--pz-ex-edge:#e2e3ea}
 .pz-tip-copy{position:relative;display:flex;align-items:center;gap:4px;margin-top:4px;padding:4px 4px 4px 12px;border-radius:12px;background:color-mix(in srgb,currentColor 8%,transparent)}
 .pz-tip-di>.pz-tip-copy:first-child{margin-inline-end:26px;padding-inline-end:4px}
 /* запас сверху и снизу — низ букв (g, р, армянские) не режется */

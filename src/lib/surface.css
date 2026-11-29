@@ -1,0 +1,18 @@
+/* Parz UI · цвета компонентов без своей темы внутри карточки Parz Tooltip и окна Parz Dialog.
+   Цвета из их пропсов важнее; галочка и текст кнопки подбираются только к нашему акценту — к своему разработчик выбирает сам.
+   pz-on-dark — дорожки светлее обычного, иначе сливаются с фоном */
+.pz-on-dark .pz-tg{--pz-tg-track:#42424c}
+.pz-on-dark .pz-sl{--pz-sl-track:#3a3a43}
+.pz-on-dark .pz-tabs{--pz-tabs-bg:#2b2b33}
+.pz-on-dark .pz-cb:not(.is-invalid){--pz-cb-border:#6a6a76}
+.pz-on-light .pz-cb{--pz-cb-border:#8b8b96}
+.pz-on-light .pz-cb:not(.is-invalid,[style*="--pz-cb-accent"]){--pz-cb-accent:#12804a;--pz-cb-check:#fff}
+.pz-on-light .pz-tg{--pz-tg-accent:#12804a;--pz-tg-track:#c4c5ce}
+.pz-on-light .pz-sl{--pz-sl-accent:#12804a;--pz-sl-track:#d5d6dd;--pz-sl-ring:#f3f4f7;--pz-sl-tip-bg:#16161b;--pz-sl-tip-fg:#fff}
+.pz-on-light .pz-pg{--pz-pg-accent:#12804a;--pz-pg-success:#12804a;--pz-pg-track:rgba(22,22,27,.1)}
+.pz-on-light .pz-btn:not([style*="--pz-btn-accent"]){--pz-btn-accent:#12804a}
+.pz-on-light .pz-btn--solid:not([style*="--pz-btn-accent"],[style*="--pz-btn-fg"]){--pz-btn-fg:#fff}
+.pz-on-light .pz-tabs{--pz-tabs-bg:#e2e3ea;--pz-tabs-fg:#5c5c66;--pz-tabs-on:#111114;--pz-tabs-ring:#3d6fe0;--pz-tabs-sh:0 0 0 .5px rgba(0,0,0,.06),0 3px 8px rgba(0,0,0,.1);
+  --pz-tabs-menu-bg:#fff;--pz-tabs-menu-fg:#16161b;--pz-tabs-menu-hover:rgba(0,0,0,.05)}
+.pz-on-light .pz-ex{--pz-ex-fg:#16161b;--pz-ex-chev:#5c5c66;--pz-ex-line:#d5d6dd;--pz-ex-ring:#3d6fe0}
+.pz-on-light .pz-ex--card{--pz-ex-bg:#fff;--pz-ex-edge:#e2e3ea}

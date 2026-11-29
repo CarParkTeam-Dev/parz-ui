@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ParzMenu, AnimoLogo, ParzToggle, ParzCheckbox, ParzSlider, ParzRange, ParzButton, ParzProgress, ParzBadge, ParzVideo, ParzTabs, ParzExpander, ParzDays, ParzAvatar, ParzAvatarGroup, ParzColorPicker, ParzNumberFlow, ParzRuler, ParzTitleTabs, ParzPager, ParzSelect, ParzInput, ParzTooltip, Icon, type TabItem } from '../lib';
+import { ParzMenu, AnimoLogo, ParzToggle, ParzCheckbox, ParzSlider, ParzRange, ParzButton, ParzProgress, ParzBadge, ParzVideo, ParzTabs, ParzExpander, ParzDays, ParzAvatar, ParzAvatarGroup, ParzColorPicker, ParzNumberFlow, ParzRuler, ParzTitleTabs, ParzPager, ParzSelect, ParzInput, ParzTooltip, ParzDialog, ParzWindow, Icon, type TabItem } from '../lib';
 import { MenuEditor, Seg } from './App';
 import { LogoEditor } from './LogoEditor';
 import { ToggleEditor } from './ToggleEditor';
@@ -13,6 +13,8 @@ import { ExpanderEditor } from './ExpanderEditor';
 import { DaysEditor } from './DaysEditor';
 import { AvatarEditor } from './AvatarEditor';
 import { ColorEditor } from './ColorEditor';
+import { DialogEditor } from './DialogEditor';
+import { WindowEditor, useWindowLabels } from './WindowEditor';
 import { TooltipEditor, shareDetails, useTooltipLabels } from './TooltipEditor';
 import { InputEditor, useInputLabels } from './InputEditor';
 import { SelectEditor, cityOptions, useSelectLabels } from './SelectEditor';
@@ -89,20 +91,26 @@ import inputHy from '../../docs/parz-input.hy.md?raw';
 import tipEn from '../../docs/parz-tooltip.en.md?raw';
 import tipRu from '../../docs/parz-tooltip.ru.md?raw';
 import tipHy from '../../docs/parz-tooltip.hy.md?raw';
+import dlgEn from '../../docs/parz-dialog.en.md?raw';
+import dlgRu from '../../docs/parz-dialog.ru.md?raw';
+import dlgHy from '../../docs/parz-dialog.hy.md?raw';
+import winEn from '../../docs/parz-window.en.md?raw';
+import winRu from '../../docs/parz-window.ru.md?raw';
+import winHy from '../../docs/parz-window.hy.md?raw';
 import changesEn from '../../CHANGELOG.md?raw';
 import changesRu from '../../CHANGELOG.ru.md?raw';
 import changesHy from '../../CHANGELOG.hy.md?raw';
 import pkg from '../../package.json';
 
-type Page = 'home' | 'components' | 'menu' | 'animo' | 'toggle' | 'check' | 'button' | 'progress' | 'badge' | 'video' | 'slider' | 'range' | 'tabs' | 'expander' | 'days' | 'avatar' | 'color' | 'flow' | 'ruler' | 'titletabs' | 'pager' | 'select' | 'input' | 'tooltip' | 'brand' | 'changelog';
-type Cmp = 'menu' | 'animo' | 'toggle' | 'check' | 'button' | 'progress' | 'badge' | 'video' | 'slider' | 'range' | 'tabs' | 'expander' | 'days' | 'avatar' | 'color' | 'flow' | 'ruler' | 'titletabs' | 'pager' | 'select' | 'input' | 'tooltip';
-const CMP_TITLE: Record<Cmp, string> = { menu: 'Parz Menu', animo: 'AnimoLogo', toggle: 'Parz Toggle', check: 'Parz Checkbox', button: 'Parz Button', progress: 'Parz Progress', badge: 'Parz Badge', video: 'Parz Video', slider: 'Parz Slider', range: 'Parz Range', tabs: 'Parz Tabs', expander: 'Parz Expander', days: 'Parz Days', avatar: 'Parz Avatar', color: 'Parz Color Picker', flow: 'Parz Number Flow', ruler: 'Parz Ruler', titletabs: 'Parz Title Tabs', pager: 'Parz Pager', select: 'Parz Select', input: 'Parz Input', tooltip: 'Parz Tooltip' };
+type Page = 'home' | 'components' | 'menu' | 'animo' | 'toggle' | 'check' | 'button' | 'progress' | 'badge' | 'video' | 'slider' | 'range' | 'tabs' | 'expander' | 'days' | 'avatar' | 'color' | 'flow' | 'ruler' | 'titletabs' | 'pager' | 'select' | 'input' | 'tooltip' | 'dialog' | 'window' | 'brand' | 'changelog';
+type Cmp = 'menu' | 'animo' | 'toggle' | 'check' | 'button' | 'progress' | 'badge' | 'video' | 'slider' | 'range' | 'tabs' | 'expander' | 'days' | 'avatar' | 'color' | 'flow' | 'ruler' | 'titletabs' | 'pager' | 'select' | 'input' | 'tooltip' | 'dialog' | 'window';
+const CMP_TITLE: Record<Cmp, string> = { menu: 'Parz Menu', animo: 'AnimoLogo', toggle: 'Parz Toggle', check: 'Parz Checkbox', button: 'Parz Button', progress: 'Parz Progress', badge: 'Parz Badge', video: 'Parz Video', slider: 'Parz Slider', range: 'Parz Range', tabs: 'Parz Tabs', expander: 'Parz Expander', days: 'Parz Days', avatar: 'Parz Avatar', color: 'Parz Color Picker', flow: 'Parz Number Flow', ruler: 'Parz Ruler', titletabs: 'Parz Title Tabs', pager: 'Parz Pager', select: 'Parz Select', input: 'Parz Input', tooltip: 'Parz Tooltip', dialog: 'Parz Dialog', window: 'Parz Window' };
 const isCmp = (p: Page): p is Cmp => p in CMP_TITLE;
 type View = 'editor' | 'docs';
 type Route = { page: Page; view: View };
 export type Go = (p: Page, v?: View) => void;
 export type { Page, Lang };
-const SLUG: Record<Page, string> = { home: '', components: 'components', menu: 'parz-menu', animo: 'animologo', toggle: 'parz-toggle', check: 'parz-checkbox', button: 'parz-button', progress: 'parz-progress', badge: 'parz-badge', video: 'parz-video', slider: 'parz-slider', range: 'parz-range', tabs: 'parz-tabs', expander: 'parz-expander', days: 'parz-days', avatar: 'parz-avatar', color: 'parz-color-picker', flow: 'parz-number-flow', ruler: 'parz-ruler', titletabs: 'parz-title-tabs', pager: 'parz-pager', select: 'parz-select', input: 'parz-input', tooltip: 'parz-tooltip', brand: 'brand', changelog: 'changelog' };
+const SLUG: Record<Page, string> = { home: '', components: 'components', menu: 'parz-menu', animo: 'animologo', toggle: 'parz-toggle', check: 'parz-checkbox', button: 'parz-button', progress: 'parz-progress', badge: 'parz-badge', video: 'parz-video', slider: 'parz-slider', range: 'parz-range', tabs: 'parz-tabs', expander: 'parz-expander', days: 'parz-days', avatar: 'parz-avatar', color: 'parz-color-picker', flow: 'parz-number-flow', ruler: 'parz-ruler', titletabs: 'parz-title-tabs', pager: 'parz-pager', select: 'parz-select', input: 'parz-input', tooltip: 'parz-tooltip', dialog: 'parz-dialog', window: 'parz-window', brand: 'brand', changelog: 'changelog' };
 const DOCS: Record<Cmp, Record<Lang, string>> = {
   menu: { en: menuEn, ru: menuRu, hy: menuHy },
   animo: { en: logoEn, ru: logoRu, hy: logoHy },
@@ -125,7 +133,9 @@ const DOCS: Record<Cmp, Record<Lang, string>> = {
   pager: { en: pagerEn, ru: pagerRu, hy: pagerHy },
   select: { en: selectEn, ru: selectRu, hy: selectHy },
   input: { en: inputEn, ru: inputRu, hy: inputHy },
-  tooltip: { en: tipEn, ru: tipRu, hy: tipHy }
+  tooltip: { en: tipEn, ru: tipRu, hy: tipHy },
+  dialog: { en: dlgEn, ru: dlgRu, hy: dlgHy },
+  window: { en: winEn, ru: winRu, hy: winHy }
 };
 const LANG_KEY = 'ltb-lang';
 const WIDE_KEY = 'pz-wide';
@@ -184,6 +194,10 @@ const INDEX: Omit<Hit, 'sub'>[] = [
   { page: 'input', view: 'docs', title: 'Parz Input', icon: 'description', words: 'parz input field docs props api документация пропсы поле ввода դաշտ փաստաթղթեր' },
   { page: 'tooltip', view: 'editor', title: 'Parz Tooltip', icon: 'tooltip', words: 'parz tooltip hint popup bubble hover help long press тултип подсказка всплывающая наведение помощь долгое нажатие հուշում պատուհան օգնություն' },
   { page: 'tooltip', view: 'docs', title: 'Parz Tooltip', icon: 'description', words: 'parz tooltip docs props api документация пропсы подсказка հուշում փաստաթղթեր' },
+  { page: 'dialog', view: 'editor', title: 'Parz Dialog', icon: 'web_asset', words: 'parz dialog modal window popup alert confirm prompt bottom sheet drawer диалог модалка модальное окно попап предупреждение подтверждение ввод панель снизу երկխոսություն պատուհան հաստատում նախազգուշացում վահանակ' },
+  { page: 'dialog', view: 'docs', title: 'Parz Dialog', icon: 'description', words: 'parz dialog modal docs props api документация пропсы окно модалка պատուհան փաստաթղթեր' },
+  { page: 'window', view: 'editor', title: 'Parz Window', icon: 'select_window', words: 'parz window floating draggable resizable dock pin fullscreen panel окно плавающее перетаскивание размер растянуть закрепить весь экран պատուհան տեղափոխել չափ ամրացնել ամբողջ էկրան' },
+  { page: 'window', view: 'docs', title: 'Parz Window', icon: 'description', words: 'parz window dock docs props api документация пропсы окно закрепить պատուհան փաստաթղթեր' },
   { page: 'changelog', view: 'editor', title: 'Changelog', icon: 'history', words: 'changelog what is new whats new release releases update version history что нового изменения обновление версия выпуск история ինչ նոր կա փոփոխություններ թարմացում տարբերակ' },
   { page: 'brand', view: 'editor', title: 'Parz UI', icon: 'palette', words: 'parz logos brand svg zip pack логотипы бренд логопак լոգոներ' }
 ];
@@ -332,7 +346,7 @@ export function Site({ extras = {} }: { extras?: SiteExtras }) {
               </div>
             </div>
             {v === 'editor'
-              ? (page === 'menu' ? <MenuEditor lang={lang} /> : page === 'animo' ? <LogoEditor /> : page === 'toggle' ? <ToggleEditor /> : page === 'check' ? <CheckboxEditor /> : page === 'button' ? <ButtonEditor /> : page === 'progress' ? <ProgressEditor /> : page === 'badge' ? <BadgeEditor /> : page === 'video' ? <VideoEditor /> : page === 'tabs' ? <TabsEditor /> : page === 'expander' ? <ExpanderEditor /> : page === 'days' ? <DaysEditor /> : page === 'avatar' ? <AvatarEditor /> : page === 'color' ? <ColorEditor /> : page === 'flow' ? <NumberFlowEditor /> : page === 'ruler' ? <RulerEditor /> : page === 'titletabs' ? <TitleTabsEditor /> : page === 'pager' ? <PagerEditor /> : page === 'select' ? <SelectEditor /> : page === 'input' ? <InputEditor /> : page === 'tooltip' ? <TooltipEditor /> : <SliderEditor key={page} kind={page as 'slider' | 'range'} />)
+              ? (page === 'menu' ? <MenuEditor lang={lang} /> : page === 'animo' ? <LogoEditor /> : page === 'toggle' ? <ToggleEditor /> : page === 'check' ? <CheckboxEditor /> : page === 'button' ? <ButtonEditor /> : page === 'progress' ? <ProgressEditor /> : page === 'badge' ? <BadgeEditor /> : page === 'video' ? <VideoEditor /> : page === 'tabs' ? <TabsEditor /> : page === 'expander' ? <ExpanderEditor /> : page === 'days' ? <DaysEditor /> : page === 'avatar' ? <AvatarEditor /> : page === 'color' ? <ColorEditor /> : page === 'flow' ? <NumberFlowEditor /> : page === 'ruler' ? <RulerEditor /> : page === 'titletabs' ? <TitleTabsEditor /> : page === 'pager' ? <PagerEditor /> : page === 'select' ? <SelectEditor /> : page === 'input' ? <InputEditor /> : page === 'tooltip' ? <TooltipEditor /> : page === 'dialog' ? <DialogEditor /> : page === 'window' ? <WindowEditor /> : <SliderEditor key={page} kind={page as 'slider' | 'range'} />)
               : <main className="docs page"><Markdown key={lang + page} source={DOCS[page][lang]} /></main>}
           </div>
         )}
@@ -408,12 +422,12 @@ function Skeleton({ route }: { route: Route }) {
 }
 
 /* ---------- каталог: из него собираются и главная, и страница Components ---------- */
-type Cat = 'nav' | 'forms' | 'feedback' | 'media' | 'brand';
+type Cat = 'nav' | 'forms' | 'windows' | 'feedback' | 'media' | 'brand';
 type Entry = { id: Cmp; title: string; cat: Cat; desc: string; tags: string[]; demo: (lang: Lang) => ReactNode };
 /* кто поддерживает ParzProvider — у них на карточке метка, в каталоге фильтр */
-export const PROVIDER = new Set<Cmp>(['days', 'avatar', 'color', 'flow', 'ruler', 'titletabs', 'pager', 'select', 'input', 'tooltip']);
+export const PROVIDER = new Set<Cmp>(['days', 'avatar', 'color', 'flow', 'ruler', 'titletabs', 'pager', 'select', 'input', 'tooltip', 'dialog', 'window']);
 /* категории каталога: у каждого компонента одна */
-const CATS: [Cat, string][] = [['nav', 'Навигация'], ['forms', 'Формы'], ['feedback', 'Статус'], ['media', 'Медиа'], ['brand', 'Бренд']];
+const CATS: [Cat, string][] = [['nav', 'Навигация'], ['forms', 'Формы'], ['windows', 'Окна'], ['feedback', 'Статус'], ['media', 'Медиа'], ['brand', 'Бренд']];
 function MenuDemo({ lang }: { lang: Lang }) {
   const t = (k: string) => tr(lang, k);
   const [demo, setDemo] = useState('garage');
@@ -605,6 +619,33 @@ function ColorDemo({ lang }: { lang: Lang }) {
     </div>
   );
 }
+function DialogDemo({ lang }: { lang: Lang }) {
+  const t = (k: string) => tr(lang, k);
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="card-demo card-demo--dialog">
+      <ParzButton onClick={() => setOpen(true)}>{t('Открыть диалог')}</ParzButton>
+      <ParzDialog open={open} onOpenChange={setOpen} title={t('Удалить файл?')} role="alertdialog" view={{ narrow: 'sheet', wide: 'window' }} width={400} closeLabel={t('Закрыть')}
+        footer={({ close, view }) => <>
+          <ParzButton variant="soft" accent="#e8e8ee" fullWidth={view === 'sheet'} onClick={close}>{t('Отмена')}</ParzButton>
+          <ParzButton accent="#d92d43" textColor="#fff" fullWidth={view === 'sheet'} onClick={close}>{t('Удалить')}</ParzButton>
+        </>}>{t('Вернуть его не получится.')}</ParzDialog>
+    </div>
+  );
+}
+function WindowDemo({ lang }: { lang: Lang }) {
+  const t = (k: string) => tr(lang, k);
+  const labels = useWindowLabels();
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="card-demo card-demo--window">
+      <ParzButton onClick={() => setOpen(true)}>{t('Открыть окно')}</ParzButton>
+      <ParzWindow open={open} onOpenChange={setOpen} title={t('Заметка к поездке')} labels={labels} dockable={false} narrowView="sheet" defaultState={{ width: 340, height: 220 }}>
+        {t('Потяните окно за шапку или за край. Страница под ним продолжает работать.')}
+      </ParzWindow>
+    </div>
+  );
+}
 function TooltipDemo({ lang }: { lang: Lang }) {
   const labels = useTooltipLabels();
   const t = (k: string) => tr(lang, k);
@@ -757,6 +798,16 @@ export const CATALOG: Entry[] = [
     id: 'tooltip', title: 'Parz Tooltip', cat: 'feedback', tags: ['Hint', 'Hover', 'Motion'],
     desc: 'Подсказка, которая перетекает к соседней кнопке, меняя размер на ходу. У дальней появляется заново пружиной, на телефоне открывается долгим нажатием. По нажатию может вырасти в карточку с копированием и ссылкой.',
     demo: lang => <TooltipDemo lang={lang} />
+  },
+  {
+    id: 'dialog', title: 'Parz Dialog', cat: 'windows', tags: ['Modal', 'Sheet', 'Motion'],
+    desc: 'Окно для вопроса или формы: вырастает пружиной из места нажатия или выезжает панелью снизу. Есть замены alert, confirm и prompt.',
+    demo: lang => <DialogDemo lang={lang} />
+  },
+  {
+    id: 'window', title: 'Parz Window', cat: 'windows', tags: ['Drag', 'Resize', 'Dock'],
+    desc: 'Рабочие окна, одно или несколько: их можно перетаскивать, растягивать, закреплять на странице и открывать на весь экран.',
+    demo: lang => <WindowDemo lang={lang} />
   }
 ];
 export function ComponentCard({ e, lang, go, i, reveal }: { e: Entry; lang: Lang; go: Go; i: number; reveal?: boolean }) {

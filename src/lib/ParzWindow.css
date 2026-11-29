@@ -1,0 +1,129 @@
+/* Parz UI · Parz Window */
+.pz-win{--pz-win-bg:#1c1c22;--pz-win-fg:#f4f4f6;--pz-win-sub:rgba(244,244,246,.68);--pz-win-hover:rgba(255,255,255,.1);--pz-win-line:rgba(127,127,140,.22);--pz-win-ring:#7aa7ff;
+  --pz-win-sh:0 24px 60px -18px rgba(0,0,0,.65),0 0 0 1px var(--pz-win-line),inset 0 1px 0 rgba(255,255,255,.08);
+  position:fixed;z-index:900;left:0;top:0;box-sizing:border-box;display:flex;flex-direction:column;min-width:0;border-radius:22px;outline:0;
+  background:var(--pz-win-bg);color:var(--pz-win-fg);box-shadow:var(--pz-win-sh);font-size:15px;line-height:1.5;text-align:start;
+  /* место задаёт translate, а появление — scale: они не мешают друг другу */
+  opacity:0;scale:.86;visibility:hidden;pointer-events:none;
+  transition:opacity .2s cubic-bezier(.4,0,1,1),scale .26s cubic-bezier(.4,0,1,1),visibility 0s .28s,border-radius .4s cubic-bezier(.32,.72,0,1),box-shadow .3s}
+.pz-win--light{--pz-win-bg:#fff;--pz-win-fg:#16161b;--pz-win-sub:rgba(22,22,27,.68);--pz-win-hover:rgba(22,22,27,.07);--pz-win-line:rgba(22,22,27,.12);--pz-win-ring:#3d6fe0;
+  --pz-win-sh:0 24px 60px -22px rgba(20,20,40,.45),0 0 0 1px var(--pz-win-line)}
+.pz-win.is-open{opacity:1;scale:1;visibility:visible;pointer-events:auto;
+  transition:opacity .2s cubic-bezier(.2,0,0,1),scale var(--pz-win-dur,.5s) var(--pz-win-ease,cubic-bezier(.34,1.3,.64,1)),visibility 0s,border-radius .4s cubic-bezier(.32,.72,0,1),box-shadow .3s}
+.pz-win:is(:focus,:focus-visible){outline:0}
+.pz-win.is-drag{--pz-win-sh:0 40px 90px -20px rgba(0,0,0,.75),0 0 0 1px var(--pz-win-line),inset 0 1px 0 rgba(255,255,255,.08);will-change:translate}
+.pz-win--light.is-drag{--pz-win-sh:0 40px 90px -24px rgba(20,20,40,.6),0 0 0 1px var(--pz-win-line)}
+.pz-win:is(.is-drag,.is-size){user-select:none;-webkit-user-select:none}
+/* часть страницы: занимает место целиком и прокручивается вместе с ней */
+.pz-win.is-in-dock{position:absolute;inset:0;z-index:auto!important;width:auto;height:auto;box-shadow:0 0 0 1px var(--pz-win-line)}
+.pz-win.is-full{border-radius:0;box-shadow:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.pz-win.is-sheet{border-radius:26px 26px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+/* прозрачный слой на время движения */
+.pz-win-cover{position:fixed;inset:0;z-index:2147483000;touch-action:none}
+
+/* ---------- шапка ---------- */
+.pz-win-top{position:relative;flex:none;display:flex;align-items:flex-start;gap:12px;padding:14px 12px 8px 20px;border-radius:inherit;outline:0}
+.pz-win-top.is-movable{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.is-drag>.pz-win-top{cursor:grabbing}
+.is-sheet>.pz-win-top{padding-top:22px}
+.pz-win .pz-win-top:focus-visible{outline:2px solid var(--pz-win-ring);outline-offset:-4px}
+.pz-win-grab{position:absolute;top:8px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:9px;background:currentColor;opacity:.36}
+.pz-win-heads{flex:1;min-width:0;padding-top:4px}
+/* запас сверху и снизу — низ букв (g, р, армянские) не режется */
+.pz-win-title{padding-block:.2em;margin-block:-.2em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px;font-weight:650;line-height:1.35}
+.pz-win-note{font-size:13.5px;line-height:1.4;color:var(--pz-win-sub);overflow-wrap:anywhere}
+.pz-win-bs{flex:none;display:flex;align-items:center;gap:2px}
+.pz-win .pz-win-b{display:grid;place-items:center;width:32px;height:32px;margin:0;padding:0;border:0;border-radius:50%;background:none;color:var(--pz-win-sub);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background-color .2s,color .2s,scale calc(var(--pz-win-dur,.5s)*.5) var(--pz-win-ease,ease)}
+.pz-win-b svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.pz-win .pz-win-b:hover{background:var(--pz-win-hover);color:var(--pz-win-fg)}}
+.pz-win .pz-win-b:active{scale:.86;transition-duration:.1s}
+.pz-win .pz-win-b:focus-visible{outline:2px solid var(--pz-win-ring);outline-offset:-2px}
+@media (pointer:coarse){.pz-win .pz-win-b{width:40px;height:40px}.pz-win-heads{padding-top:8px}}
+
+/* цветные кружки слева: нажимать можно шире самого кружка, значки проявляются сразу у всех */
+.is-dots>.pz-win-top{padding-inline:12px 20px}
+.pz-win-dots{flex:none;display:flex;align-items:center}
+.pz-win-dots .pz-win-b{position:relative;width:24px;height:32px;border-radius:12px;background:none!important;color:var(--_ink)!important}
+.pz-win-dots .pz-win-b::before{content:'';position:absolute;top:50%;left:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--_dot);
+  box-shadow:inset 0 0 0 .5px rgb(0 0 0/.16),inset 0 1px 1px rgb(255 255 255/.28)}
+.pz-win-dots .pz-win-b--close{--_dot:#f4706c;--_ink:#5c1411}
+.pz-win-dots .pz-win-b--pin{--_dot:#f2bd58;--_ink:#5e3c04}
+.pz-win-dots .pz-win-b--full{--_dot:#58c98a;--_ink:#0b4526}
+.pz-win-dots .pz-win-b svg{position:relative;width:10px;height:10px;stroke-width:1.7;opacity:0;scale:.5;
+  transition:opacity .18s,scale calc(var(--pz-win-dur,.5s)*.7) var(--pz-win-ease,ease)}
+.pz-win-dots:focus-within:not(:hover) .pz-win-b:focus-visible svg{opacity:.85;scale:1}
+@media (hover:hover){.pz-win-dots:hover svg{opacity:.85;scale:1}}
+/* на сенсорном экране наведения нет: значки видны всегда, кружки крупнее */
+@media (hover:none),(pointer:coarse){
+  .is-dots>.pz-win-top{gap:6px}
+  .pz-win-dots .pz-win-b{width:30px;height:40px}
+  .pz-win-dots .pz-win-b::before{width:20px;height:20px;margin:-10px}
+  .pz-win-dots .pz-win-b svg{width:12px;height:12px;opacity:.75;scale:1}
+}
+
+/* ---------- содержимое и низ ---------- */
+.pz-win-mid{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.pz-win.no-foot>.pz-win-mid{border-radius:0 0 22px 22px}
+:is(.is-full,.is-sheet)>.pz-win-mid{border-radius:0!important}
+.pz-win-scroll{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}
+.pz-win-scroll{isolation:isolate}
+/* мягкие края прокрутки. Это слои поверх содержимого, а не маска: маска перерисовывалась бы при каждой прокрутке */
+.pz-win-mid::before,.pz-win-mid::after{content:'';position:absolute;z-index:1;left:0;right:0;height:40px;pointer-events:none;opacity:0;transition:opacity .25s;
+  background:linear-gradient(var(--_to),var(--pz-win-bg),color-mix(in srgb,var(--pz-win-bg) 74%,transparent) 30%,color-mix(in srgb,var(--pz-win-bg) 26%,transparent) 68%,transparent)}
+.pz-win-mid::before{top:0;--_to:to bottom}
+.pz-win-mid::after{bottom:0;--_to:to top}
+.pz-win-mid[data-pz-up]::before,.pz-win-mid[data-pz-down]::after{opacity:1}
+.pz-win-scroll::-webkit-scrollbar{display:none}
+.pz-win-mid>.pz-scr{--pz-scr-right:2px;--pz-scr-dur:var(--pz-win-dur);--pz-scr-ease:var(--pz-win-ease)}
+.pz-win-body{box-sizing:border-box;min-height:100%;display:flow-root;padding:8px 20px 20px;overflow-wrap:anywhere}
+.pz-win-foot{flex:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;padding:10px 20px 18px}
+.is-flush>.pz-win-mid .pz-win-body{padding:0}
+/* contentWidth: на весь экран содержимое и низ стоят по центру, шапка остаётся у краёв */
+.pz-win.is-full.is-col{--_side:max(20px,calc((100% - var(--pz-win-col))/2))}
+.pz-win.is-full.is-col :is(.pz-win-body,.pz-win-foot){padding-inline:var(--_side)}
+
+/* ---------- за что тянуть размер ---------- */
+.pz-win-h{position:absolute;z-index:3;touch-action:none;--_t:10px;--_o:-4px;--_c:20px}
+@media (pointer:coarse){.pz-win-h{--_t:22px;--_o:-12px;--_c:34px}}
+.pz-win-h--e,.pz-win-h--w{top:0;bottom:0;width:var(--_t);cursor:ew-resize}
+.pz-win-h--n,.pz-win-h--s{left:0;right:0;height:var(--_t);cursor:ns-resize}
+.pz-win-h--e{right:var(--_o)}.pz-win-h--w{left:var(--_o)}.pz-win-h--n{top:var(--_o)}.pz-win-h--s{bottom:var(--_o)}
+.pz-win-h:is(.pz-win-h--ne,.pz-win-h--nw,.pz-win-h--se,.pz-win-h--sw){width:var(--_c);height:var(--_c);z-index:4}
+.pz-win-h--ne,.pz-win-h--se{right:var(--_o)}.pz-win-h--nw,.pz-win-h--sw{left:var(--_o)}
+.pz-win-h--ne,.pz-win-h--nw{top:var(--_o)}.pz-win-h--se,.pz-win-h--sw{bottom:var(--_o)}
+.pz-win-h--ne,.pz-win-h--sw{cursor:nesw-resize}.pz-win-h--nw,.pz-win-h--se{cursor:nwse-resize}
+/* у закреплённого окна ручка стоит сразу за краем и не накладывается на полосу прокрутки */
+.is-docked>.pz-win-h{--_t:14px;--_o:-10px}
+@media (pointer:coarse){.is-docked>.pz-win-h{--_t:24px;--_o:-16px}}
+.is-docked>.pz-win-h:is(.pz-win-h--e,.pz-win-h--w,.pz-win-h--s)::after{content:'';position:absolute;border-radius:9px;background:currentColor;opacity:.22;transition:opacity .2s,scale .3s}
+.is-docked>.pz-win-h:is(.pz-win-h--e,.pz-win-h--w)::after{top:50%;left:calc(50% - 2px);width:4px;height:36px;margin-top:-18px}
+.is-docked>.pz-win-h--s::after{left:50%;top:calc(50% - 2px);width:36px;height:4px;margin-left:-18px}
+@media (hover:hover){.is-docked>.pz-win-h:hover::after{opacity:.6}}
+.is-docked.is-size>.pz-win-h::after{opacity:.6}
+
+/* ---------- место для закрепления ---------- */
+.pz-dock{position:relative;box-sizing:border-box;flex:none;max-width:100%;min-width:0;
+  transition:width .45s cubic-bezier(.32,.72,0,1),height .45s cubic-bezier(.32,.72,0,1)}
+.pz-dock.is-sizing{transition:none}
+.pz-dock--x{align-self:stretch}
+.pz-dock--x.is-filled{min-height:240px}
+.pz-dock-slot{position:absolute;inset:0;pointer-events:none}
+.pz-dock-slot>.pz-win-box{display:contents;pointer-events:auto}
+.pz-dock-empty{position:absolute;inset:0;overflow:hidden}
+/* тень выходит из края карточки: сам край проходит через её середину, а половину за краем срезает pz-dock-shade.
+   Она лежит поверх страницы и не занимает места. --pz-dock-k — насколько близко окно, от 0 до 1 */
+.pz-dock-shade{position:absolute;z-index:5;box-sizing:border-box;overflow:hidden;pointer-events:none;visibility:hidden;transition:visibility 0s .25s}
+.is-ready>.pz-dock-shade{visibility:visible;transition-delay:0s}
+.pz-dock-glow{position:absolute;opacity:0;--_c:var(--pz-dock-accent,#6ee7a0);--_min:.16;--_add:.34;--_d:.1;scale:var(--_sx,1) var(--_sy,1);
+  background:radial-gradient(ellipse closest-side,var(--_c),color-mix(in srgb,var(--_c) 74%,transparent) 18%,color-mix(in srgb,var(--_c) 46%,transparent) 38%,color-mix(in srgb,var(--_c) 21%,transparent) 60%,color-mix(in srgb,var(--_c) 6%,transparent) 82%,transparent);
+  transition:opacity .25s cubic-bezier(.2,0,0,1),scale .5s cubic-bezier(.34,1.3,.64,1)}
+.pz-dock.is-light>.pz-dock-shade>.pz-dock-glow{--_c:var(--pz-dock-accent,#1d2536);--_min:.12;--_add:.26}
+.pz-dock--y>.pz-dock-shade>.pz-dock-glow{--_sy:var(--_d)}
+.pz-dock--x>.pz-dock-shade>.pz-dock-glow{--_sx:var(--_d)}
+.pz-dock.is-ready>.pz-dock-shade>.pz-dock-glow{opacity:calc(var(--_min) + var(--_add)*var(--pz-dock-k,0));--_d:calc(.3 + .4*var(--pz-dock-k,0))}
+.pz-dock.is-ready.is-over>.pz-dock-shade>.pz-dock-glow{opacity:calc(var(--_min) + var(--_add)*1.3);--_d:1}
+
+@media (prefers-reduced-motion:reduce){
+  .pz-win,.pz-win.is-open,.pz-win .pz-win-b,.pz-win .pz-win-b svg,.pz-dock,.pz-dock-glow{transition-duration:.01ms!important;transition-delay:0s!important}
+}
