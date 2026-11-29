@@ -24,6 +24,8 @@
  */
 import { execSync, spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 const LANGS = [['en', 'CHANGELOG.md'], ['ru', 'CHANGELOG.ru.md'], ['hy', 'CHANGELOG.hy.md']];
 const args = process.argv.slice(2);
@@ -118,8 +120,20 @@ run('git push --follow-tags', 'Отправляю коммит и тег на Gi
 const repo = (pkg.repository?.url || '').replace(/^git\+/, '').replace(/\.git$/, '');
 if (repo.startsWith('https://github.com/')) {
   const install = beta ? `npm install ${pkg.name}@next` : `npm update ${pkg.name}`;
-  const q = new URLSearchParams({ tag, title: `Parz UI ${tag}`, body: `${notes.en}\n\n\`\`\`bash\n${install}\n\`\`\`` });
+  const body = `${notes.en}\n\n\`\`\`bash\n${install}\n\`\`\``;
+  const q = new URLSearchParams({ tag, title: `Parz UI ${tag}`, body });
   if (beta) q.set('prerelease', '1');
+  // слишком длинный адрес GitHub не открывает («request URL is too long») — тогда текст идёт через буфер обмена
+  if (`${repo}/releases/new?${q}`.length > 6000) {
+    q.delete('body');
+    const file = join(tmpdir(), `parz-ui-${tag}-notes.md`);
+    writeFileSync(file, body);
+    const copied = process.platform === 'win32' && spawnSync('powershell', ['-NoProfile', '-Command',
+      `Set-Clipboard -Value (Get-Content -Raw -Encoding UTF8 -LiteralPath '${file.replace(/'/g, "''")}') -ErrorAction Stop`], { stdio: 'ignore' }).status === 0;
+    warn(copied
+      ? `Описание слишком длинное для ссылки — оно скопировано: вставьте его в поле описания (Ctrl+V). Копия: ${file}`
+      : `Описание слишком длинное для ссылки — скопируйте его в поле описания из файла: ${file}`);
+  }
   const url = `${repo}/releases/new?${q}`;
   // без командной строки: в Windows cmd обрезает адрес на символе &, и до GitHub доходил только тег
   const opener = process.platform === 'win32' ? ['rundll32', ['url.dll,FileProtocolHandler', url]]
