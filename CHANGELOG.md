@@ -33,6 +33,7 @@ npm update @carparkteam/parz-ui
 
 ### Fixed
 - **Parz Video**: on touch screens the controls no longer hide right after a tap; no endless loader in iOS/iPadOS Safari; the iPhone system full screen now keeps the chosen speed and subtitles; a compact layout for very small players; picture-in-picture and AirPlay sit on the left above the timeline; chapters are marked with thin lines on a continuous timeline; calmer, smaller subtitles on phones; while casting, the player shows a placeholder with a “Play here” button instead of a black screen. The same placeholder covers the browser’s black “picture in picture” screen, with a “Back to player” button.
+- **Parz Button, Parz Menu, Parz Video, Parz Title Tabs**: the bottoms of letters (such as “g”, “y” and Armenian letters) are no longer cut off in labels and titles; component sizes are unchanged.
 - **Parz Menu**: minor behavior fixes on narrow screens.
 
 ### Changed

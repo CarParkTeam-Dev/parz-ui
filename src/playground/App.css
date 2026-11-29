@@ -408,7 +408,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 
 /* команда установки на главной */
 .hero-cmd{display:flex;align-items:center;gap:6px;width:fit-content;max-width:100%;margin:22px auto 0;padding:5px 5px 5px 16px;border:1px solid #26262b;border-radius:99px;background:#111114}
-.hero-cmd code{font-size:14px;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.hero-cmd code{font-size:14px;color:var(--txt);white-space:nowrap;overflow:hidden;min-width:0}
 .hero-cmd code > span[aria-hidden]{color:var(--acc);margin-right:4px;user-select:none}
 .hero-cmd button{flex:none;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:99px;padding:7px 12px;background:#1f1f24;color:var(--txt);font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer;transition:background .25s,color .25s}
 .hero-cmd button .material-symbols-rounded{font-size:16px;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
@@ -438,7 +438,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 @keyframes pzBlob{0%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-18px) scale(1.12)}100%{transform:translate(-30px,22px) scale(.92)}}
 .cl-kicker{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 9px;border-radius:99px;background:rgba(110,231,160,.1);color:var(--acc);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .cl-kicker .material-symbols-rounded{font-size:16px}
-.cl-hero h1{margin:16px 0 12px;font-size:clamp(38px,7vw,68px);line-height:1.05;letter-spacing:-.035em;
+.cl-hero h1{margin-inline:0;font-size:clamp(38px,7vw,68px);line-height:1.05;letter-spacing:-.035em;padding-block:.2em;margin-block:calc(16px - .2em) calc(12px - .2em);
   background:linear-gradient(180deg,#fff 30%,#a7f3c9 130%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .cl-hero>p{color:#b4b4bd;font-size:15.5px;line-height:1.65;max-width:600px;margin:0 auto;text-wrap:pretty}
 .cl-hero>p a{color:var(--acc)}
@@ -730,8 +730,8 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .pz-beta-h b{font-size:15px}
 .pz-beta-tag{padding:3px 10px;border-radius:99px;background:#6ee7a0;color:#04130a;font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
 .pz-beta p{margin:0;font-size:13px;line-height:1.5;color:#8b8b95}
-.pz-beta p code{font-size:12px;white-space:nowrap}
-.pz-beta .hero-cmd{max-width:100%}
+.pz-beta p code{font-size:12px;overflow-wrap:anywhere}
+.pz-beta .hero-cmd{max-width:100%;margin:0;box-sizing:border-box}
 
 /* Parz Number Flow / Parz Ruler */
 .nf-stage{align-items:center}
@@ -823,3 +823,11 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 .pz-inst-note-w.is-on{grid-template-rows:1fr;opacity:1;margin-top:0}
 .pz-inst-note-w > .pz-inst-note{overflow:hidden;min-height:0}
 @media (prefers-reduced-motion:reduce){.pz-inst-note-w{transition:none}}
+
+/* команда не помещается в строку на телефоне — переносится, чтобы @next было видно целиком */
+@media (max-width:480px){
+  .hero-cmd{border-radius:22px}
+  .hero-cmd code{display:flex;align-items:baseline;gap:4px;text-align:left}
+  .hero-cmd code .pz-nf{min-width:0}
+  .hero-cmd code .pz-nf-row{flex-wrap:wrap;row-gap:3px}
+}

@@ -3,13 +3,6 @@
   <img alt="Parz UI — React կոմպոնենտներ հեղուկ անիմացիայով" src=".github/banner-light.svg" width="100%">
 </picture>
 
-<p align="center"><a href="https://github.com/CarParkTeam-Dev/parz-ui/releases/tag/v1.2.0-beta.1"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/beta-1.2-dark.svg">
-  <img alt="Parz UI 1.2 beta: npm i @carparkteam/parz-ui@next" src=".github/beta-1.2-light.svg" width="100%">
-</picture></a></p>
-
-> **Թողարկվեց 1.2 բետան** — Parz Tabs, Expander, Days, Color Picker, Avatar, Number Flow, Ruler, Pager, Title Tabs և Parz Video-ի մեծ թարմացում։ Փորձել՝ `npm i @carparkteam/parz-ui@next` · [ինչն է նոր](https://github.com/CarParkTeam-Dev/parz-ui/releases/tag/v1.2.0-beta.1) · սովորական տեղադրումը դեռ տալիս է կայուն 1.1.0-ն։
-
 <p align="center"><a href="README.md">English</a> · <b>Հայերեն</b> · <a href="README.ru.md">Русский</a></p>
 
 React կոմպոնենտներ հեղուկ անիմացիայով՝ առաձգական, սահուն, ոչինչ կտրուկ։ Պատրաստել են **CarPark Team**-ը և **Dev.CarPark**-ը։
@@ -22,17 +15,9 @@ React կոմպոնենտներ հեղուկ անիմացիայով՝ առաձգ�
 | `ParzButton` | Կոճակ՝ սեղմելիս մեղմ սեղմվում է, հպման կետից կաթիլ է տարածվում; հինգ տեսք, պատկերակներ, սահուն բեռնում | [docs](docs/parz-button.hy.md) |
 | `ParzProgress` | Առաջընթաց՝ գոտի կամ օղակ. լցումը սահուն հոսում է դեպի նոր արժեքը, կա անհայտ տևողության ռեժիմ և մեղմ փայլ 100%-ի դեպքում | [docs](docs/parz-progress.hy.md) |
 | `ParzBadge` | Պիտակ կամ հաշվիչ՝ հայտնվում է կաթիլի պես, թվերը գլորվում են, լայնությունը սահուն փոխվում է; առանձին կամ կոճակի անկյունում, կա զարկերակով կետ | [docs](docs/parz-badge.hy.md) |
-| `ParzVideo` | Տեսանվագարկիչ՝ հեղուկ ապակե վահանակով. որակի ընտրություն, կարգավորումներ, գլուխներ, կադրի նախադիտում, ենթագրեր և ստեղնային դյուրանցումներ | [docs](docs/parz-video.hy.md) |
+| `ParzVideo` | Տեսանվագարկիչ՝ հեղուկ ապակե վահանակով. փլեյլիստներ «Հաջորդը»-ով, ավտո որակ, ձայն մի քանի լեզվով, դիտման տեղի հիշում, «Կիսվել», գլուխներ, կադրի նախադիտում, ենթագրեր և ստեղնային դյուրանցումներ | [docs](docs/parz-video.hy.md) |
 | `ParzSlider` | Սահիչ, որի սահնակը ձգվում է շարժման արագությամբ | [docs](docs/parz-slider.hy.md) |
 | `ParzRange` | Միջակայքի սահիչ՝ 2-ից 5 սահնակ մեկ ուղու վրա | [docs](docs/parz-slider.hy.md) |
-| `AnimoLogo` | Կենդանի տեքստային լոգո՝ տառերը լողում են, բռնում ալիքը և վառվում պահելիս | [docs](docs/animologo.hy.md) |
-
-### Նոր՝ 1.2 բետայում
-
-Այս կոմպոնենտները դեռ չկան կայուն 1.1.0-ում․ փորձելու համար տեղադրեք փորձնական տարբերակը՝ `npm i @carparkteam/parz-ui@next`։
-
-| Կոմպոնենտ | Ինչ է | Փաստաթղթեր |
-|---|---|---|
 | `ParzTabs` | Հատվածային փոխարկիչ՝ ընտրիչը կաթիլի պես հոսում է նոր կետին | [docs](docs/parz-tabs.hy.md) |
 | `ParzExpander` | Սահուն բացվող բաժին՝ բարձրությունը տարածվում է, բովանդակությունը հայտնվում է | [docs](docs/parz-expander.hy.md) |
 | `ParzDays` | Օրերի ժապավեն անշարժ քարտի տակ. օրերը սահում են անիվի պես և զսպանակով կանգնում ամսաթվի վրա։ Աջակցում է `ParzProvider`-ի նախադրվածքները | [docs](docs/parz-days.hy.md) |
@@ -43,7 +28,7 @@ React կոմպոնենտներ հեղուկ անիմացիայով՝ առաձգ�
 | `ParzTitleTabs` | Խոշոր վերնագրեր-ներդիրներ. գույնն ու պատկերակը հոսում են մատի հետ, «քաշիր՝ ավելացնելու համար», կապ Parz Pager-ի հետ | [docs](docs/parz-title-tabs.hy.md) |
 | `ParzPager` | Սահեցվող էջեր. մատի հետ, իներցիա և զսպանակ, դիմադրություն եզրին | [docs](docs/parz-pager.hy.md) |
 | `ParzProvider` | Շարժման ընդհանուր նախադրվածք (`calm`, `bouncy`, `snappy`) նոր կոմպոնենտների համար | — |
-| `ParzVideo` (թարմացում) | **Մեծ թարմացում բետայում՝** փլեյլիստներ «Հաջորդը»-ով, ավտո որակ, ձայն մի քանի լեզվով, դիտման տեղի հիշում, «Կիսվել» — մանրամասները [փոփոխությունների ցանկում](CHANGELOG.hy.md)։ | [docs](docs/parz-video.hy.md) |
+| `AnimoLogo` | Կենդանի տեքստային լոգո՝ տառերը լողում են, բռնում ալիքը և վառվում պահելիս | [docs](docs/animologo.hy.md) |
 
 ## Տեղադրում
 

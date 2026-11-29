@@ -3,13 +3,6 @@
   <img alt="Parz UI — React components with liquid motion" src=".github/banner-light.svg" width="100%">
 </picture>
 
-<p align="center"><a href="https://github.com/CarParkTeam-Dev/parz-ui/releases/tag/v1.2.0-beta.1"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/beta-1.2-dark.svg">
-  <img alt="Parz UI 1.2 beta: npm i @carparkteam/parz-ui@next" src=".github/beta-1.2-light.svg" width="100%">
-</picture></a></p>
-
-> **1.2 beta is out** — Parz Tabs, Expander, Days, Color Picker, Avatar, Number Flow, Ruler, Pager, Title Tabs and a big Parz Video upgrade. Try it: `npm i @carparkteam/parz-ui@next` · [what’s new](https://github.com/CarParkTeam-Dev/parz-ui/releases/tag/v1.2.0-beta.1) · a regular install still gives the stable 1.1.0.
-
 <p align="center"><b>English</b> · <a href="README.hy.md">Հայերեն</a> · <a href="README.ru.md">Русский</a></p>
 
 React components with liquid motion — springy, smooth, nothing abrupt. Crafted by **CarPark Team** & **Dev.CarPark**.
@@ -22,17 +15,9 @@ React components with liquid motion — springy, smooth, nothing abrupt. Crafted
 | `ParzButton` | Button that gently squeezes when pressed while a drop spreads from the touch point; five looks, icons, smooth loading | [docs](docs/parz-button.en.md) |
 | `ParzProgress` | Progress bar or ring: the fill flows to each new value, an unknown-duration mode and a soft glow at 100% | [docs](docs/parz-progress.en.md) |
 | `ParzBadge` | Label or counter: appears like a drop, digits roll and the width flows; on its own or in the corner of a button, with a pulsing dot | [docs](docs/parz-badge.en.md) |
-| `ParzVideo` | Video player with a liquid-glass control bar: quality switching, settings menu, chapters, frame preview on the seek line, subtitles and keyboard shortcuts | [docs](docs/parz-video.en.md) |
+| `ParzVideo` | Video player with a liquid-glass control bar: playlists with “Up next”, auto quality, audio in several languages, remembered progress, sharing, chapters, frame preview, subtitles and keyboard shortcuts | [docs](docs/parz-video.en.md) |
 | `ParzSlider` | Slider whose thumb stretches with the speed of your drag | [docs](docs/parz-slider.en.md) |
 | `ParzRange` | Range slider with 2 to 5 thumbs on one track | [docs](docs/parz-slider.en.md) |
-| `AnimoLogo` | Living text logo: letters float in, catch a wave on hover, light up when held | [docs](docs/animologo.en.md) |
-
-### New in 1.2 beta
-
-Not in the stable 1.1.0 yet — install the pre-release to use them: `npm i @carparkteam/parz-ui@next`.
-
-| Component | What it is | Docs |
-|---|---|---|
 | `ParzTabs` | Segmented control: the selection pill flows to the new item like a drop | [docs](docs/parz-tabs.en.md) |
 | `ParzExpander` | A section that opens smoothly: the height flows out, the content fades in | [docs](docs/parz-expander.en.md) |
 | `ParzDays` | A strip of days under a still card: the days glide like a wheel and spring onto the date. Supports `ParzProvider` motion presets | [docs](docs/parz-days.en.md) |
@@ -43,7 +28,7 @@ Not in the stable 1.1.0 yet — install the pre-release to use them: `npm i @car
 | `ParzTitleTabs` | Large title tabs: the color and icon flow with the finger, pull to add, pairs with Parz Pager | [docs](docs/parz-title-tabs.en.md) |
 | `ParzPager` | Swipeable pages: follow the finger, inertia and a spring, edge resistance | [docs](docs/parz-pager.en.md) |
 | `ParzProvider` | Shared motion preset (`calm`, `bouncy`, `snappy`) for the new components | — |
-| `ParzVideo` (update) | **Big upgrade in the beta:** playlists with “Up next”, auto quality, audio in several languages, remembered progress, share — see the [changelog](CHANGELOG.md). | [docs](docs/parz-video.en.md) |
+| `AnimoLogo` | Living text logo: letters float in, catch a wave on hover, light up when held | [docs](docs/animologo.en.md) |
 
 ## Installation
 

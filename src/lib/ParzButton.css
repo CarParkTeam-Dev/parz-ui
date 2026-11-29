@@ -50,7 +50,8 @@
 .pz-btn-load{opacity:0;transform:scale(.88);filter:blur(4px);pointer-events:none}
 .pz-btn.is-loading .pz-btn-body{opacity:0;transform:scale(.92);filter:blur(4px)}
 .pz-btn.is-loading .pz-btn-load{opacity:1;transform:none;filter:none}
-.pz-btn-label{overflow:hidden;text-overflow:ellipsis}
+/* запас .2em сверху и снизу: overflow не срезает хвосты букв (g, р, Armenian), размеры не меняются */
+.pz-btn-label{overflow:hidden;text-overflow:ellipsis;padding-block:.2em;margin-block:-.2em}
 .pz-btn-ico{display:grid;place-items:center;width:var(--ltb-icon);height:var(--ltb-icon);flex:none}
 .pz-btn-ico .ltb-s{display:none}
 

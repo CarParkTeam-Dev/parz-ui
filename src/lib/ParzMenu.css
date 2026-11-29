@@ -60,11 +60,12 @@
 .ltb-item.is-active{color:var(--ltb-text-active)}
 .ltb--inline .ltb-item{flex-direction:row;gap:8px;padding:calc(var(--ltb-item-py) + 2px) 14px;font-size:calc(var(--ltb-font-size) + 3px)}
 .ltb--icons .ltb-item{padding:calc(var(--ltb-item-py) + 4px) 6px}
-.ltb-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* запас .2em сверху и снизу: overflow не срезает хвосты букв (g, р, Armenian), размеры не меняются */
+.ltb-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;padding-block:.2em;margin-block:-.2em}
 /* в строку подпись центрируется по высоте заглавных, а не по строке шрифта — ровно по иконке при любом шрифте;
    обрезанные хвосты букв (g, y, р) дорисовываются за краем через overflow-clip-margin */
 @supports (text-box:trim-both cap alphabetic){
-  .ltb--inline .ltb-item>.ltb-label,.ltb--desktop .ltb-item>.ltb-label{text-box:trim-both cap alphabetic;overflow:clip;overflow-clip-margin:.3em}
+  .ltb--inline .ltb-item>.ltb-label,.ltb--desktop .ltb-item>.ltb-label{text-box:trim-both cap alphabetic;overflow:clip;overflow-clip-margin:.3em;padding-block:0;margin-block:0}
 }
 @media (hover:hover){.ltb-item:not(:disabled):not(.is-active):hover{color:var(--ltb-text-active)}}
 
@@ -145,7 +146,7 @@
 .ltb-row.is-active{color:var(--ltb-text-active);background:linear-gradient(180deg,var(--ltb-hl-top),var(--ltb-hl-bottom));box-shadow:var(--ltb-hl-shadow)}
 @media (hover:hover){.ltb-row:not(:disabled):not(.is-active):hover{color:var(--ltb-text-active)}}
 .ltb-row:focus-visible{outline:2px solid var(--ltb-accent);outline-offset:-2px}
-.ltb-row-label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ltb-row-label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-block:.2em;margin-block:-.2em}
 /* иконки в списке: чуть меньше, чем в меню, ровно по строке и без «приподнятости» активного пункта */
 .ltb-row .ltb-ico{width:20px;height:20px}
 .ltb-row .ltb-ms,.ltb-row .ltb-mi{font-size:20px}

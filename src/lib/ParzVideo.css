@@ -55,10 +55,11 @@
 /* верх слева: название, пометка качества, глава */
 .pz-vd-head{position:absolute;z-index:3;top:var(--_m);left:calc(var(--_m) + 4px);right:45%;display:flex;flex-direction:column;gap:0;pointer-events:none;text-shadow:0 1px 4px rgba(0,0,0,.45)}
 .pz-vd-head-t{display:flex;align-items:center;gap:8px;min-width:0;height:var(--_cap)}
-.pz-vd-title{min-width:0;font-size:15.13px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* запас .2em сверху и снизу: overflow не срезает хвосты букв (g, р, Armenian), размеры не меняются */
+.pz-vd-title{min-width:0;font-size:15.13px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-block:.2em;margin-block:-.2em}
 .pz-vd-q{flex:none;padding:3px 5px;border-radius:5px;background:var(--pz-vd-accent);color:#07140c;font-size:11px;font-weight:750;letter-spacing:.02em;text-shadow:none;animation:pzVdIn .4s var(--_ease) both}
-.pz-vd-chap{min-width:0;font-size:12.38px;font-weight:550;opacity:.8;white-space:nowrap;overflow:hidden}
-.pz-vd-chap span{display:block;overflow:hidden;text-overflow:ellipsis;animation:pzVdIn .4s var(--_ease) both}
+.pz-vd-chap{min-width:0;font-size:12.38px;font-weight:550;opacity:.8;white-space:nowrap;overflow:hidden;padding-block:.2em;margin-block:-.2em}
+.pz-vd-chap span{display:block;overflow:hidden;text-overflow:ellipsis;padding-block:.2em;margin-block:-.2em;animation:pzVdIn .4s var(--_ease) both}
 
 
 /* верх справа: формат звука и капсула громкости */
@@ -181,7 +182,7 @@
 .pz-vd-tip.on{opacity:1;transform:translateX(-50%)}
 .pz-vd-tip-pv{display:none;width:192px;height:108px;border-radius:12px;background:#000;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 10px 28px rgba(0,0,0,.45)}
 .pz-vd-tip.has-pv .pz-vd-tip-pv{display:block}
-.pz-vd-tip-ch{max-width:192px;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px rgba(0,0,0,.8);animation:pzVdIn .35s var(--_ease) both}
+.pz-vd-tip-ch{padding-block:.2em;margin-block:-.2em;max-width:192px;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px rgba(0,0,0,.8);animation:pzVdIn .35s var(--_ease) both}
 .pz-vd-tip b{padding:5px 8px;border-radius:8px;background:rgba(10,10,14,.82);font-size:11px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (hover:none){.pz-vd-tip:not(.on){display:none}}
 
@@ -528,7 +529,7 @@ button.pz-vd-mh{padding-left:10px;opacity:.8}
 .pz-vd.pz-vd .pz-vd-card:focus-visible{outline:0}
 .pz-vd.pz-vd .pz-vd-card:focus-visible .pz-vd-card-th{box-shadow:0 0 0 2px #fff}
 .pz-vd.pz-vd .pz-vd-sheet-x:focus-visible{outline:0;box-shadow:0 0 0 2px var(--pz-vd-accent)}
-.pz-vd-card-t{font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pz-vd-card-t{padding-block:.2em;margin-block:-.2em;font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pz-vd-card small{margin-top:-2px;font-size:11px;font-weight:600;color:var(--pz-vd-accent)}
 .pz-vd.is-narrow .pz-vd-sheet{padding:8px 8px 10px;border-radius:18px;gap:6px}
 .pz-vd.is-narrow .pz-vd-card{width:124px}
@@ -569,7 +570,7 @@ button.pz-vd-mh{padding-left:10px;opacity:.8}
 .pz-vd .pz-vd-un-play svg{width:14px;height:14px}
 .pz-vd-un-t{display:flex;flex-direction:column;gap:4px;min-width:0}
 .pz-vd-un-t small{font-size:11px;font-weight:600;opacity:.6;letter-spacing:.02em}
-.pz-vd-un-t b{font-size:13.75px;font-weight:650;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pz-vd-un-t b{padding-block:.2em;margin-block:-.2em;font-size:13.75px;font-weight:650;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pz-vd-un-x{flex:none;display:grid;place-items:center;width:30px;height:30px;padding:0;margin:0;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer;transition:background-color .3s var(--_ease)}
 @media (hover:hover){.pz-vd-un-go:hover .pz-vd-un-th img{filter:brightness(.8)}.pz-vd-un-x:hover{background:rgba(255,255,255,.12)}}
 .pz-vd .pz-vd-un-x svg{width:16px;height:16px}

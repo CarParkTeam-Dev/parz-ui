@@ -3,13 +3,6 @@
   <img alt="Parz UI — React-компоненты с жидкой анимацией" src=".github/banner-light.svg" width="100%">
 </picture>
 
-<p align="center"><a href="https://github.com/CarParkTeam-Dev/parz-ui/releases/tag/v1.2.0-beta.1"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/beta-1.2-dark.svg">
-  <img alt="Parz UI 1.2 beta: npm i @carparkteam/parz-ui@next" src=".github/beta-1.2-light.svg" width="100%">
-</picture></a></p>
-
-> **Вышла бета 1.2** — Parz Tabs, Expander, Days, Color Picker, Avatar, Number Flow, Ruler, Pager, Title Tabs и большое обновление Parz Video. Попробовать: `npm i @carparkteam/parz-ui@next` · [что нового](https://github.com/CarParkTeam-Dev/parz-ui/releases/tag/v1.2.0-beta.1) · обычная установка по-прежнему ставит стабильную 1.1.0.
-
 <p align="center"><a href="README.md">English</a> · <a href="README.hy.md">Հայերեն</a> · <b>Русский</b></p>
 
 React-компоненты с жидкой анимацией — упругие, плавные, ничего резкого. Сделано командой **CarPark Team** и **Dev.CarPark**.
@@ -22,17 +15,9 @@ React-компоненты с жидкой анимацией — упругие
 | `ParzButton` | Кнопка: мягко поджимается при нажатии, из точки касания растекается капля; пять видов, иконки, плавная загрузка | [docs](docs/parz-button.ru.md) |
 | `ParzProgress` | Прогресс — полоса или кольцо: заливка перетекает к новому значению, есть режим «неизвестно сколько» и мягкая вспышка на 100% | [docs](docs/parz-progress.ru.md) |
 | `ParzBadge` | Метка или счётчик: появляется каплей, цифры перекатываются, ширина перетекает; отдельно или в углу кнопки, есть точка с пульсом | [docs](docs/parz-badge.ru.md) |
-| `ParzVideo` | Видеоплеер с панелью из жидкого стекла: выбор качества, меню настроек, главы, кадр-превью на полосе перемотки, субтитры и горячие клавиши | [docs](docs/parz-video.ru.md) |
+| `ParzVideo` | Видеоплеер с панелью из жидкого стекла: плейлисты с «Далее», авто-качество, звук на нескольких языках, запоминание места, «Поделиться», главы, кадр-превью, субтитры и горячие клавиши | [docs](docs/parz-video.ru.md) |
 | `ParzSlider` | Ползунок, бегунок которого тянется по скорости движения | [docs](docs/parz-slider.ru.md) |
 | `ParzRange` | Ползунок промежутка: от 2 до 5 бегунков на одной дорожке | [docs](docs/parz-slider.ru.md) |
-| `AnimoLogo` | Живой логотип-надпись: буквы выплывают, ловят волну и загораются при удержании | [docs](docs/animologo.ru.md) |
-
-### Новое в бете 1.2
-
-Этих компонентов ещё нет в стабильной 1.1.0 — чтобы попробовать, поставьте пробную версию: `npm i @carparkteam/parz-ui@next`.
-
-| Компонент | Что это | Документация |
-|---|---|---|
 | `ParzTabs` | Сегментированный переключатель: плашка выбора перетекает к новому пункту каплей | [docs](docs/parz-tabs.ru.md) |
 | `ParzExpander` | Секция, которая плавно раскрывается: высота растекается, содержимое проявляется | [docs](docs/parz-expander.ru.md) |
 | `ParzDays` | Лента дней под неподвижной карточкой: дни едут, как колесо, и пружинят на дату. Поддерживает пресеты `ParzProvider` | [docs](docs/parz-days.ru.md) |
@@ -43,7 +28,7 @@ React-компоненты с жидкой анимацией — упругие
 | `ParzTitleTabs` | Крупные заголовки-вкладки: цвет и значок перетекают за пальцем, «потяни, чтобы добавить», связка с Parz Pager | [docs](docs/parz-title-tabs.ru.md) |
 | `ParzPager` | Страницы со свайпом: за пальцем, инерция и пружина, сопротивление за краем | [docs](docs/parz-pager.ru.md) |
 | `ParzProvider` | Общий пресет движения (`calm`, `bouncy`, `snappy`) для новых компонентов | — |
-| `ParzVideo` (обновление) | **Большое обновление в бете:** плейлисты с «Далее», авто-качество, звук на нескольких языках, запоминание места, «Поделиться» — подробнее в [списке изменений](CHANGELOG.ru.md). | [docs](docs/parz-video.ru.md) |
+| `AnimoLogo` | Живой логотип-надпись: буквы выплывают, ловят волну и загораются при удержании | [docs](docs/animologo.ru.md) |
 
 ## Установка
 
