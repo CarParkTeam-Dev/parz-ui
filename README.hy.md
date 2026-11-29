@@ -3,6 +3,13 @@
   <img alt="Parz UI — React կոմպոնենտներ հեղուկ անիմացիայով" src=".github/banner-light.svg" width="100%">
 </picture>
 
+<p align="center"><a href="https://github.com/CarParkTeam-Dev/parz-ui/releases/tag/v1.3.0-beta.0"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/beta-1.3-dark.svg">
+  <img alt="Parz UI 1.3 beta: npm i @carparkteam/parz-ui@next" src=".github/beta-1.3-light.svg" width="100%">
+</picture></a></p>
+
+> **Թողարկվեց 1.3 բետան**՝ Parz Window, Dialog, Tooltip, Input և Select։ Փորձել՝ `npm i @carparkteam/parz-ui@next` · [ինչն է նոր](https://github.com/CarParkTeam-Dev/parz-ui/releases/tag/v1.3.0-beta.0) · սովորական տեղադրումը դեռ տալիս է կայուն 1.2.0-ն։
+
 <p align="center"><a href="README.md">English</a> · <b>Հայերեն</b> · <a href="README.ru.md">Русский</a></p>
 
 React կոմպոնենտներ հեղուկ անիմացիայով՝ առաձգական, սահուն, ոչինչ կտրուկ։ Պատրաստել են **CarPark Team**-ը և **Dev.CarPark**-ը։
@@ -29,6 +36,18 @@ React կոմպոնենտներ հեղուկ անիմացիայով՝ առաձգ�
 | `ParzPager` | Սահեցվող էջեր. մատի հետ, իներցիա և զսպանակ, դիմադրություն եզրին | [docs](docs/parz-pager.hy.md) |
 | `ParzProvider` | Շարժման ընդհանուր նախադրվածք (`calm`, `bouncy`, `snappy`) նոր կոմպոնենտների համար | — |
 | `AnimoLogo` | Կենդանի տեքստային լոգո՝ տառերը լողում են, բռնում ալիքը և վառվում պահելիս | [docs](docs/animologo.hy.md) |
+
+### Նոր՝ 1.3 բետայում
+
+Այս կոմպոնենտները դեռ չկան կայուն 1.2.0-ում։ Փորձելու համար տեղադրեք բետան՝ `npm i @carparkteam/parz-ui@next`։
+
+| Կոմպոնենտ | Ինչ է | Փաստաթղթեր |
+|---|---|---|
+| `ParzWindow` | Աշխատանքային պատուհաններ՝ մեկ կամ մի քանի. դրանք կարելի է տեղափոխել, չափը փոխել, ամրացնել էջին (`ParzWindowDock`) և բացել ամբողջ էկրանով։ Ամրացնելիս գրված տեքստը պահպանվում է | [docs](docs/parz-window.hy.md) |
+| `ParzDialog` | Պատուհան, որը զսպանակով բացվում է սեղմման կետից կամ դուրս է գալիս ներքևից։ `ParzDialogs`-ը փոխարինում է `alert`-ը, `confirm`-ը և `prompt`-ը | [docs](docs/parz-dialog.hy.md) |
+| `ParzTooltip` | Մեկ հուշում ամբողջ էջի համար. հոսում է հարևան տարրերի միջև և կարող է մեծանալ՝ դառնալով քարտ ցանկացած կոմպոնենտներով | [docs](docs/parz-tooltip.hy.md) |
+| `ParzInput` | Մուտքագրման դաշտ. պիտակը զսպանակով բարձրանում է, սխալը հայտնվում է սահուն, իսկ բազմատող դաշտը մեծանում է տեքստի հետ | [docs](docs/parz-input.hy.md) |
+| `ParzSelect` | Ընտրություն ցանկից՝ որոնում, ներդրված ցանկեր և սեփական նշաններ։ Ցանկը միշտ ամբողջությամբ էկրանին է, իսկ հեռախոսում դուրս է գալիս ներքևից | [docs](docs/parz-select.hy.md) |
 
 ## Տեղադրում
 

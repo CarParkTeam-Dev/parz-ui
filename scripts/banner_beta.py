@@ -1,6 +1,6 @@
-"""Карточка пробной версии 1.2 для README (.github/beta-1.2-dark.svg и beta-1.2-light.svg).
+"""Карточка пробной версии 1.3 для README (.github/beta-1.3-dark.svg и beta-1.3-light.svg).
 Сделана по образцу основного баннера (scripts/banner.py): слева логотип, заголовок, список и команда установки,
-справа «живая» панель с мини-версиями новых компонентов (Days, Avatar, Ruler).
+справа «живая» панель с мини-версиями новых компонентов (Input, Select, Tooltip, Window).
 Запуск из папки parz-ui:  python scripts/banner_beta.py
 """
 import os
@@ -9,84 +9,74 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from banner import THEMES, FONT, MONO, OUT, W, H, anim, logo_inner  # noqa: E402
 
-NEW = ['Tabs', 'Expander', 'Days', 'Color Picker', 'Avatar']
-NEW2 = ['Number Flow', 'Ruler', 'Pager', 'Title Tabs']
+NEW = ['Window', 'Dialog', 'Tooltip', 'Input', 'Select']
 
 
-def days(c, a, x0, y0, w):
-    """Полоса дней: выбранный день перетекает 14 → 16 → 19 → 14."""
-    n, gap = 7, 8
-    cw = (w - gap * (n - 1)) / n
-    h = 64
-    nums = [13, 14, 15, 16, 17, 18, 19]
-    names = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
-    xs = [x0 + i * (cw + gap) for i in range(n)]
-    seq = [(0, 1), (.2, 1), (.3, 3), (.5, 3), (.6, 6), (.8, 6), (.9, 1), (1, 1)]
-    fx = [(t, round(xs[i], 1)) for t, i in seq]
-    cells = ''.join(
-        f'<text x="{xs[i] + cw / 2}" y="{y0 + 25}" text-anchor="middle" font-size="11" font-weight="600" fill="{c["mut"]}">{names[i]}</text>'
-        f'<text x="{xs[i] + cw / 2}" y="{y0 + 47}" text-anchor="middle" font-size="17" font-weight="700" fill="{c["text"]}">{nums[i]}</text>'
-        for i in range(n))
-    dot = f'<circle cx="{xs[4] + cw / 2}" cy="{y0 + 56}" r="2.5" fill="{c["red"]}"/>'
+def fields(c, a, x0, y0, w):
+    """Parz Input с мигающим курсором и Parz Select."""
+    fw = (w - 14) / 2
+    x1 = x0 + fw + 14
+    blink = [(0, 1), (.1, 0), (.2, 1), (.3, 0), (.4, 1), (.5, 0), (.6, 1), (.7, 0), (.8, 1), (.9, 0), (1, 1)]
+    box = f'width="{fw}" height="58" rx="15" fill="{c["panel"]}" fill-opacity="{c["card_op"]}"'
     return f'''
-    <text x="{x0}" y="{y0 - 14}" font-size="14" font-weight="700" fill="{c["text"]}">November 2026</text>
-    <rect x="{xs[1]}" y="{y0}" width="{cw}" height="{h}" rx="16" fill="{c["acc"]}" fill-opacity=".18" stroke="{c["acc"]}" stroke-opacity=".6">{anim("x", fx, a)}</rect>
-    {cells}{dot}'''
+    <rect x="{x0}" y="{y0}" {box} stroke="{c["acc"]}" stroke-width="1.5"/>
+    <text x="{x0 + 16}" y="{y0 + 22}" font-size="11.5" font-weight="600" fill="{c["acc"]}">Name</text>
+    <text x="{x0 + 16}" y="{y0 + 43}" font-size="16" font-weight="600" fill="{c["text"]}">Ani</text>
+    <rect x="{x0 + 45}" y="{y0 + 29}" width="1.8" height="18" rx=".9" fill="{c["acc"]}">{anim("opacity", blink, a)}</rect>
+    <rect x="{x1}" y="{y0}" {box} stroke="{c["panel_line"]}" stroke-opacity="{c["panel_line_op"]}"/>
+    <text x="{x1 + 16}" y="{y0 + 22}" font-size="11.5" font-weight="600" fill="{c["mut"]}">City</text>
+    <text x="{x1 + 16}" y="{y0 + 43}" font-size="16" font-weight="600" fill="{c["text"]}">Yerevan</text>
+    <path d="M{x1 + fw - 30} {y0 + 26}l6 6 6-6" fill="none" stroke="{c["mut"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'''
 
 
-def avatars(c, a, x0, y0):
-    """Группа аватаров с «+3»; на сайте раздвигаются при наведении — здесь сами."""
-    cols = ['#3b6fd8', '#c2410c', '#7c3aed', '#0f766e']
-    ini = ['AM', 'KS', 'LT', 'NV']
-    r, step, wide = 22, 30, 50
-    out = ''
-    def frames(i):
-        p0, p1 = x0 + r + i * step, x0 + r + i * wide
-        return p0, p1, [(0, p0), (.3, p0), (.4, p1), (.65, p1), (.75, p0), (1, p0)]
-    for i in range(4):
-        p0, p1, cx = frames(i)
-        v = p0 if a else p1
-        out += (f'<circle cx="{v}" cy="{y0}" r="{r}" fill="{cols[i]}" stroke="{c["bg"]}" stroke-width="3">{anim("cx", cx, a)}</circle>'
-                f'<text x="{v}" y="{y0 + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">{anim("x", cx, a)}{ini[i]}</text>')
-    p0, p1, mx = frames(4)
-    v = p0 if a else p1
-    out += (f'<circle cx="{v}" cy="{y0}" r="{r}" fill="{c["off"]}" stroke="{c["bg"]}" stroke-width="3">{anim("cx", mx, a)}</circle>'
-            f'<text x="{v}" y="{y0 + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="{c["text"]}">{anim("x", mx, a)}+3</text>')
-    out += f'<circle cx="{x0 + r + 15}" cy="{y0 + 15}" r="6" fill="{c["acc"]}" stroke="{c["bg"]}" stroke-width="2.5"/>'
+def tooltip(c, a, x0, y0, w):
+    """Одна подсказка перетекает между кнопками и меняет ширину."""
+    cx = [x0 + w * k for k in (.2, .5, .8)]
+    ww = [64, 118, 82]
+    names = ['Save', 'Share a link', 'Delete']
+    seq = [(0, 0), (.24, 0), (.33, 1), (.57, 1), (.66, 2), (.88, 2), (1, 0)]
+    xs = [(t, round(cx[k] - ww[k] / 2, 1)) for t, k in seq]
+    out = f'<rect x="{xs[0][1]}" y="{y0}" width="{ww[0]}" height="32" rx="11" fill="{c["text"]}">{anim("x", xs, a)}{anim("width", [(t, ww[k]) for t, k in seq], a)}</rect>'
+    icons = ['M-6 -7h12v14l-6-4.5-6 4.5z', 'M-5 -2v8h10v-8M0 2v-10M-4 -4l4-4 4 4', 'M-7 -5h14M-5 -5l1 12h8l1-12M-2.5 -5v-2.5h5v2.5']
+    for k in range(3):
+        op = [(0, int(k == 0)), (.22, int(k == 0)), (.25, 0), (.32, 0), (.35, int(k == 1)), (.55, int(k == 1)), (.58, 0), (.65, 0), (.68, int(k == 2)), (.86, int(k == 2)), (.9, 0), (.97, 0), (1, int(k == 0))]
+        out += (f'<text x="{cx[k]}" y="{y0 + 21}" text-anchor="middle" font-size="13.5" font-weight="600" fill="{c["bg"]}" opacity="{int(k == 0)}">{anim("opacity", op, a)}{names[k]}</text>'
+                f'<circle cx="{cx[k]}" cy="{y0 + 66}" r="22" fill="{c["off"]}"/>'
+                f'<path transform="translate({cx[k]} {y0 + 66})" d="{icons[k]}" fill="none" stroke="{c["text"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>')
     return out
 
 
-def color(c, a, x0, y0, w):
-    """Полоса оттенка с «жидким» ползунком и кружок выбранного цвета."""
-    hues = ['#ff4d4d', '#ffb84d', '#e6ff4d', '#4dff88', '#4de1ff', '#4d6bff', '#c04dff', '#ff4d9e', '#ff4d4d']
-    stops = ''.join(f'<stop offset="{i / (len(hues) - 1):.3f}" stop-color="{h}"/>' for i, h in enumerate(hues))
-    bw = w - 60
-    k = [(0, x0 + bw * .45), (.25, x0 + bw * .45), (.4, x0 + bw * .72), (.6, x0 + bw * .72), (.75, x0 + bw * .2), (.9, x0 + bw * .2), (1, x0 + bw * .45)]
-    rx = [(0, 11), (.25, 11), (.32, 15), (.4, 11), (.6, 11), (.67, 15), (.75, 11), (1, 11)]
-    fill = [(0, '#4dffc3'), (.25, '#4dffc3'), (.4, '#5a6bff'), (.6, '#5a6bff'), (.75, '#ffd24d'), (.9, '#ffd24d'), (1, '#4dffc3')]
-    gid = f'hue{"a" if a else "s"}'
-    return f'''
-    <linearGradient id="{gid}" x1="0" x2="1">{stops}</linearGradient>
-    <rect x="{x0}" y="{y0 - 7}" width="{bw}" height="14" rx="7" fill="url(#{gid})"/>
-    <ellipse cx="{x0 + bw * .45}" cy="{y0}" rx="11" ry="11" fill="none" stroke="#ffffff" stroke-width="3.5" filter="url(#sh)">{anim("cx", k, a)}{anim("rx", rx, a)}</ellipse>
-    <circle cx="{x0 + w - 20}" cy="{y0}" r="20" fill="#4dffc3">{anim("fill", fill, a)}</circle>'''
+def window(c, a, x0, y0, w, h):
+    """Окно тянут к краю: тень растёт, окно закрепляется, строки текста уступают место."""
+    ww = 168
+    free, dock = (x0 + 112, y0 + 26), (x0 + w - ww - 9, y0 + 9)
+    k = [0, .22, .42, .78, .95, 1]
+    pos = [free, free, dock, dock, free, free]
+    wy, wh = [free[1], free[1], dock[1], dock[1], free[1], free[1]], [84, 84, h - 18, h - 18, 84, 84]
+    v = 0 if a else 2  # без движения показываем закреплённое окно
+    uid = 'a' if a else 's'
 
-
-def ruler(c, a, x0, y0, w):
-    """Шкала Parz Ruler: засечки едут под неподвижным красным указателем, края гаснут."""
-    gap, n = 16, int(w / 16) + 8
-    cx = x0 + w / 2
-    ticks = ''.join(f'<rect x="{x0 - 64 + i * gap - 1}" y="{y0 - 12}" width="2" height="24" rx="1" fill="{c["text"]}" fill-opacity=".45"/>' for i in range(n))
-    shift = [(0, 0), (.2, 0), (.38, -48), (.55, -48), (.72, 16), (.85, 16), (1, 0)]
-    tr = ('<animateTransform attributeName="transform" type="translate" dur="7s" repeatCount="indefinite" calcMode="spline" '
-          f'keyTimes="{";".join(str(t) for t, _ in shift)}" values="{";".join(f"{v} 0" for _, v in shift)}" '
-          f'keySplines="{";".join([".32 .72 0 1"] * (len(shift) - 1))}"/>') if a else ''
-    gid = f'rf{"a" if a else "s"}'
+    def at(name, vals):
+        return anim(name, list(zip(k, vals)), a)
+    dx = [p[0] for p in pos]
+    glow = list(zip([0, .2, .36, .46, 1], [0, .12, .6, 0, 0]))
+    lines = ''.join(
+        f'<rect x="{x0 + 20}" y="{y0 + 24 + n * 22}" width="{(full if a else short)}" height="9" rx="4.5" fill="{c["text"]}" fill-opacity="{.5 if n == 0 else .18}">{at("width", [full, full, short, short, full, full])}</rect>'
+        for n, (full, short) in enumerate([(150, 150), (400, 226), (370, 210), (408, 232), (300, 170)]))
+    dots = ''.join(
+        f'<circle cx="{dx[v] + 18 + n * 17}" cy="{wy[v] + 19}" r="5.5" fill="{col}">{at("cx", [x + 18 + n * 17 for x in dx])}{at("cy", [y + 19 for y in wy])}</circle>'
+        for n, col in enumerate(['#f4706c', '#f2bd58', '#58c98a']))
+    body = ''.join(
+        f'<rect x="{dx[v] + 14}" y="{wy[v] + oy}" width="{bw}" height="9" rx="4.5" fill="{c["text"]}" fill-opacity=".2">{at("x", [x + 14 for x in dx])}{at("y", [y + oy for y in wy])}</rect>'
+        for oy, bw in ((38, 128), (56, 92)))
     return f'''
-    <linearGradient id="{gid}" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff"/><stop offset=".7" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <mask id="m{gid}"><rect x="{x0}" y="{y0 - 20}" width="{w}" height="40" fill="url(#{gid})"/></mask>
-    <g mask="url(#m{gid})"><g>{tr}{ticks}</g></g>
-    <rect x="{cx - 2}" y="{y0 - 18}" width="4" height="36" rx="2" fill="{c["red"]}"/>'''
+    <clipPath id="dk{uid}"><rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="20"/></clipPath>
+    <radialGradient id="gl{uid}"><stop offset="0" stop-color="{c["acc"]}"/><stop offset=".45" stop-color="{c["acc"]}" stop-opacity=".4"/><stop offset="1" stop-color="{c["acc"]}" stop-opacity="0"/></radialGradient>
+    <rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="20" fill="{c["panel"]}" fill-opacity="{c["card_op"]}" stroke="{c["panel_line"]}" stroke-opacity="{c["panel_line_op"]}"/>
+    <g clip-path="url(#dk{uid})">{lines}
+    <ellipse cx="{x0 + w}" cy="{y0 + h / 2}" rx="120" ry="{h / 2 + 10}" fill="url(#gl{uid})" opacity="0">{anim("opacity", glow, a)}</ellipse></g>
+    <rect x="{dx[v]}" y="{wy[v]}" width="{ww}" height="{wh[v]}" rx="15" fill="{c["hl"]}" stroke="{c["panel_line"]}" stroke-opacity=".14" filter="url(#sh)">{at("x", dx)}{at("y", wy)}{at("height", wh)}</rect>
+    {dots}{body}'''
 
 
 def panel(c, a):
@@ -95,11 +85,11 @@ def panel(c, a):
     iw = pw - 68
     return f'''
     <rect x="{px}" y="{py}" width="{pw}" height="428" rx="28" fill="{c["panel"]}" fill-opacity="{c["panel_op"]}" stroke="{c["panel_line"]}" stroke-opacity="{c["panel_line_op"]}"/>
-    {days(c, a, x0, py + 72, iw)}
-    <line x1="{x0}" x2="{x0 + iw}" y1="{py + 172}" y2="{py + 172}" stroke="{c["divider"]}"/>
-    {avatars(c, a, x0, py + 236)}
-    <line x1="{x0}" x2="{x0 + iw}" y1="{py + 300}" y2="{py + 300}" stroke="{c["divider"]}"/>
-    {ruler(c, a, x0, py + 362, iw)}'''
+    {fields(c, a, x0, py + 30, iw)}
+    <line x1="{x0}" x2="{x0 + iw}" y1="{py + 112}" y2="{py + 112}" stroke="{c["divider"]}"/>
+    {tooltip(c, a, x0, py + 132, iw)}
+    <line x1="{x0}" x2="{x0 + iw}" y1="{py + 242}" y2="{py + 242}" stroke="{c["divider"]}"/>
+    {window(c, a, x0, py + 264, iw, 138)}'''
 
 
 def card(t):
@@ -114,8 +104,8 @@ def card(t):
         for i, n in enumerate(names):
             out.append((f'<tspan fill="{c["acc"]}" dx="9">•</tspan><tspan dx="9">{n}</tspan>') if i else f'<tspan>{n}</tspan>')
         return ''.join(out)
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Parz UI 1.2 beta: nine new components and a reworked Parz Video. npm i @carparkteam/parz-ui@next">
-  <title>Parz UI 1.2 beta</title>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Parz UI 1.3 beta: five new components, including windows, dialogs and tooltips. npm i @carparkteam/parz-ui@next">
+  <title>Parz UI 1.3 beta</title>
   <style>
     .parz-main,.parz-ui,.parz-credit{{fill:currentColor}}
     .parz-credit{{opacity:.5}}
@@ -144,16 +134,15 @@ def card(t):
     <svg x="{lx}" y="{ly}" width="{lw}" height="{lh}" viewBox="0 0 296 100" style="color:{c["text"]}">
       {logo_inner()}
     </svg>
-    <text x="{lx + lw + 12}" y="{ly + lh * .6}" font-size="28" font-weight="700" letter-spacing="-.5" fill="{c["acc"]}">1.2 beta</text>
+    <text x="{lx + lw + 12}" y="{ly + lh * .6}" font-size="28" font-weight="700" letter-spacing="-.5" fill="{c["acc"]}">1.3 beta</text>
 
-    <text x="{lx + 4}" y="272" font-size="38" font-weight="700" letter-spacing="-1" fill="{c["text"]}">Nine new components</text>
-    <text x="{lx + 4}" y="316" font-size="38" font-weight="700" letter-spacing="-1" fill="{c["text"]}">and a reworked <tspan fill="{c["acc"]}">Parz Video</tspan></text>
-    <text x="{lx + 4}" y="354" font-size="15" font-weight="500" fill="{c["sub"]}">{comp_line(NEW)}</text>
-    <text x="{lx + 4}" y="377" font-size="15" font-weight="500" fill="{c["sub"]}">{comp_line(NEW2)}</text>
-    <text x="{lx + 4}" y="400" font-size="15" font-weight="500" fill="{c["sub"]}">Video: playlists, auto quality, audio languages, resume</text>
+    <text x="{lx + 4}" y="280" font-size="38" font-weight="700" letter-spacing="-1" fill="{c["text"]}">Five new components:</text>
+    <text x="{lx + 4}" y="324" font-size="38" font-weight="700" letter-spacing="-1" fill="{c["text"]}">meet <tspan fill="{c["acc"]}">Parz Window</tspan></text>
+    <text x="{lx + 4}" y="364" font-size="15" font-weight="500" fill="{c["sub"]}">{comp_line(NEW)}</text>
+    <text x="{lx + 4}" y="388" font-size="15" font-weight="500" fill="{c["sub"]}">Drag, resize and pin windows right into your page</text>
     <rect x="{lx + 4}" y="422" width="330" height="38" rx="12" fill="{c["code_bg"]}" fill-opacity="{c["code_op"]}" stroke="{c["panel_line"]}" stroke-opacity="{c["panel_line_op"]}"/>
     <text x="{lx + 20}" y="446" font-family="{MONO}" font-size="14" fill="{c["text"]}"><tspan fill="{c["acc"]}">$</tspan> npm i @carparkteam/parz-ui@next</text>
-    <text x="{lx + 4}" y="488" font-size="13" fill="{c["mut"]}">1.2.0-beta.1 · a regular install still gives you 1.1.0.</text>
+    <text x="{lx + 4}" y="488" font-size="13" fill="{c["mut"]}">1.3.0-beta.0 · a regular install still gives you 1.2.0.</text>
 
     <g class="live">{panel(c, True)}
     </g>
@@ -168,6 +157,6 @@ def card(t):
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     for t in THEMES:
-        p = os.path.join(OUT, f'beta-1.2-{t}.svg')
+        p = os.path.join(OUT, f'beta-1.3-{t}.svg')
         open(p, 'w', encoding='utf8', newline='\n').write(card(t))
         print(p, os.path.getsize(p))

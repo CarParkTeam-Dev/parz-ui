@@ -869,7 +869,7 @@ export function Footer({ lang }: { lang: Lang }) {
 const INSTALL = 'npm install @carparkteam/parz-ui';
 const UPDATE = 'npm update @carparkteam/parz-ui';
 const BETA_CMD = 'npm install @carparkteam/parz-ui@next';
-/** Сейчас пробная версия (1.2.0-beta.0 и т. п.) — показываем, как её поставить. */
+/** Сейчас пробная версия (1.3.0-beta.0 и т. п.) — показываем, как её поставить. */
 export const IS_BETA = pkg.version.includes('-');
 
 /** Блок «Попробовать бету»: команда с меткой next и подсказка, что обычная установка даёт стабильную версию. */
@@ -896,7 +896,7 @@ export function InstallSwitch({ lang, onChannel }: { lang: Lang; onChannel?: (ch
       <InstallCmd lang={lang} cmd={ch === 'beta' ? BETA_CMD : INSTALL} />
       {/* пояснение раскрывается и сворачивается плавно */}
       <div className={`pz-inst-note-w${ch === 'beta' ? ' is-on' : ''}`} aria-hidden={ch !== 'beta'}>
-        <p className="pz-inst-note">{tr(lang, 'Пробная версия: новые компоненты и большое обновление Parz Video. Обычная установка по-прежнему ставит стабильную.')}</p>
+        <p className="pz-inst-note">{tr(lang, 'Пробная версия с пятью новыми компонентами: Window, Dialog, Tooltip, Input и Select. Обычная установка по-прежнему ставит стабильную.')}</p>
       </div>
     </div>
   );

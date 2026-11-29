@@ -3,6 +3,13 @@
   <img alt="Parz UI — React components with liquid motion" src=".github/banner-light.svg" width="100%">
 </picture>
 
+<p align="center"><a href="https://github.com/CarParkTeam-Dev/parz-ui/releases/tag/v1.3.0-beta.0"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/beta-1.3-dark.svg">
+  <img alt="Parz UI 1.3 beta: npm i @carparkteam/parz-ui@next" src=".github/beta-1.3-light.svg" width="100%">
+</picture></a></p>
+
+> **1.3 beta is out**: Parz Window, Dialog, Tooltip, Input and Select. Try it: `npm i @carparkteam/parz-ui@next` · [what’s new](https://github.com/CarParkTeam-Dev/parz-ui/releases/tag/v1.3.0-beta.0) · a regular install still gives you the stable 1.2.0.
+
 <p align="center"><b>English</b> · <a href="README.hy.md">Հայերեն</a> · <a href="README.ru.md">Русский</a></p>
 
 React components with liquid motion — springy, smooth, nothing abrupt. Crafted by **CarPark Team** & **Dev.CarPark**.
@@ -29,6 +36,18 @@ React components with liquid motion — springy, smooth, nothing abrupt. Crafted
 | `ParzPager` | Swipeable pages: follow the finger, inertia and a spring, edge resistance | [docs](docs/parz-pager.en.md) |
 | `ParzProvider` | Shared motion preset (`calm`, `bouncy`, `snappy`) for the new components | — |
 | `AnimoLogo` | Living text logo: letters float in, catch a wave on hover, light up when held | [docs](docs/animologo.en.md) |
+
+### New in 1.3 beta
+
+These components aren’t in the stable 1.2.0 yet. To use them, install the beta: `npm i @carparkteam/parz-ui@next`.
+
+| Component | What it is | Docs |
+|---|---|---|
+| `ParzWindow` | Working windows, one or several: drag them, resize them, pin them to the page (`ParzWindowDock`) or open them full screen. Typed text stays when a window is pinned | [docs](docs/parz-window.en.md) |
+| `ParzDialog` | A dialog that springs out of where you click or slides up as a bottom sheet. `ParzDialogs` replaces `alert`, `confirm` and `prompt` | [docs](docs/parz-dialog.en.md) |
+| `ParzTooltip` | One tooltip for the whole page: it flows between nearby elements and can grow into a card with any components inside | [docs](docs/parz-tooltip.en.md) |
+| `ParzInput` | A text field: the label springs up, errors appear smoothly, and a multiline field grows with the text | [docs](docs/parz-input.en.md) |
+| `ParzSelect` | A dropdown with search, nested lists and custom icons. It always stays on screen and opens as a bottom sheet on phones | [docs](docs/parz-select.en.md) |
 
 ## Installation
 

@@ -3,6 +3,13 @@
   <img alt="Parz UI — React-компоненты с жидкой анимацией" src=".github/banner-light.svg" width="100%">
 </picture>
 
+<p align="center"><a href="https://github.com/CarParkTeam-Dev/parz-ui/releases/tag/v1.3.0-beta.0"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/beta-1.3-dark.svg">
+  <img alt="Parz UI 1.3 beta: npm i @carparkteam/parz-ui@next" src=".github/beta-1.3-light.svg" width="100%">
+</picture></a></p>
+
+> **Вышла бета 1.3**: Parz Window, Dialog, Tooltip, Input и Select. Попробовать: `npm i @carparkteam/parz-ui@next` · [что нового](https://github.com/CarParkTeam-Dev/parz-ui/releases/tag/v1.3.0-beta.0) · обычная установка по-прежнему ставит стабильную 1.2.0.
+
 <p align="center"><a href="README.md">English</a> · <a href="README.hy.md">Հայերեն</a> · <b>Русский</b></p>
 
 React-компоненты с жидкой анимацией — упругие, плавные, ничего резкого. Сделано командой **CarPark Team** и **Dev.CarPark**.
@@ -29,6 +36,18 @@ React-компоненты с жидкой анимацией — упругие
 | `ParzPager` | Страницы со свайпом: за пальцем, инерция и пружина, сопротивление за краем | [docs](docs/parz-pager.ru.md) |
 | `ParzProvider` | Общий пресет движения (`calm`, `bouncy`, `snappy`) для новых компонентов | — |
 | `AnimoLogo` | Живой логотип-надпись: буквы выплывают, ловят волну и загораются при удержании | [docs](docs/animologo.ru.md) |
+
+### Новое в бете 1.3
+
+Этих компонентов ещё нет в стабильной 1.2.0. Чтобы попробовать, установите бету: `npm i @carparkteam/parz-ui@next`.
+
+| Компонент | Что это | Документация |
+|---|---|---|
+| `ParzWindow` | Рабочие окна, одно или несколько: их можно перетаскивать, растягивать, закреплять на странице (`ParzWindowDock`) и открывать на весь экран. При закреплении введённый текст сохраняется | [docs](docs/parz-window.ru.md) |
+| `ParzDialog` | Окно, которое вырастает пружиной из места нажатия или выезжает панелью снизу. `ParzDialogs` заменяет `alert`, `confirm` и `prompt` | [docs](docs/parz-dialog.ru.md) |
+| `ParzTooltip` | Одна подсказка на всю страницу: перетекает между соседними элементами и может вырасти в карточку с любыми компонентами внутри | [docs](docs/parz-tooltip.ru.md) |
+| `ParzInput` | Поле ввода: подпись пружиной уходит наверх, ошибка появляется плавно, а поле на много строк растёт вместе с текстом | [docs](docs/parz-input.ru.md) |
+| `ParzSelect` | Выбор из списка: поиск, вложенные списки и свои значки. Список всегда целиком на экране, а на телефоне выезжает снизу | [docs](docs/parz-select.ru.md) |
 
 ## Установка
 

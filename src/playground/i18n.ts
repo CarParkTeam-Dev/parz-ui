@@ -177,7 +177,7 @@ const D: Record<string, [string, string]> = {
   'Обычная установка по-прежнему ставит стабильную версию. Вернуться на неё:': ['A regular install still gives you the stable version. To go back:', 'Սովորական տեղադրումը դեռ տալիս է կայուն տարբերակը։ Վերադառնալու համար՝'],
   'Версия для установки': ['Version to install', 'Տեղադրվող տարբերակը'],
   'Стабильная': ['Stable', 'Կայուն'],
-  'Пробная версия: новые компоненты и большое обновление Parz Video. Обычная установка по-прежнему ставит стабильную.': ['Pre-release: new components and a big Parz Video upgrade. A regular install still gives you the stable version.', 'Փորձնական տարբերակ՝ նոր կոմպոնենտներ և Parz Video-ի մեծ թարմացում։ Սովորական տեղադրումը դեռ տալիս է կայունը։'],
+  'Пробная версия с пятью новыми компонентами: Window, Dialog, Tooltip, Input и Select. Обычная установка по-прежнему ставит стабильную.': ['A beta with five new components: Window, Dialog, Tooltip, Input and Select. A regular install still gives you the stable version.', 'Բետա՝ հինգ նոր կոմպոնենտով. Window, Dialog, Tooltip, Input և Select։ Սովորական տեղադրումը դեռ տալիս է կայուն տարբերակը։'],
   'Скопировать': ['Copy', 'Պատճենել'],
   'Поиск: «{v}»': ['Search: “{v}”', 'Որոնում՝ «{v}»'],
   'Нажата кнопка поиска': ['Search button pressed', 'Սեղմվեց որոնման կոճակը'],
