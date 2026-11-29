@@ -112,8 +112,10 @@
 /* группа — свой слой; при наведении и фокусе поднимаем её, чтобы подсказка была поверх соседних аватаров и их статусов */
 .pz-avg:hover,.pz-avg:focus-within,.pz-av:hover,.pz-av:focus-visible{z-index:6}
 .pz-avg>*+*{margin-inline-start:calc(var(--pz-av-s) * var(--pz-avg-ov) * -1);transition:margin-inline-start var(--pz-av-dur) var(--pz-av-ease)}
+/* без :has() с общими селекторами: из-за них браузер пересчитывал стили всей страницы при каждом новом элементе в body.
+   data-pz-kbd и data-pz-near ставит ParzAvatar.tsx */
 /* раздвигается от мыши и от клавиатуры; на сенсорных экранах наведение «залипает» после касания — там не раздвигаем */
-.pz-avg.is-spread:has(:focus-visible)>*+*{margin-inline-start:calc(var(--pz-av-s) * var(--pz-avg-sp, .08))}
+.pz-avg.is-spread[data-pz-kbd]>*+*{margin-inline-start:calc(var(--pz-av-s) * var(--pz-avg-sp, .08))}
 @media (hover:hover){.pz-avg.is-spread:hover>*+*{margin-inline-start:calc(var(--pz-av-s) * var(--pz-avg-sp, .08))}}
 .pz-av--in-group .pz-av-face{box-shadow:0 0 0 2px var(--pz-av-surface,#0c0c0f)}
 .pz-av--in-group{animation:pzAvIn var(--pz-av-dur) var(--pz-av-ease) backwards;animation-delay:calc(var(--i, 0) * 45ms)}
@@ -125,10 +127,10 @@
   .pz-avg .pz-av.is-int:hover{transform:none}
   .pz-avg>:hover .pz-av>:not(.pz-av-tip),.pz-avg>.pz-av:hover>:not(.pz-av-tip){transform:translateY(round(calc(var(--pz-av-s) * -.16), 1px))}
   .pz-avg>.pz-av.is-int:hover>:not(.pz-av-tip){transform:translateY(round(calc(var(--pz-av-s) * -.16), 1px)) scale(1.05)}
-  .pz-avg>:has(+ :hover)>:not(.pz-av-tip),.pz-avg>:hover+*>:not(.pz-av-tip),
-  .pz-avg>:has(+ :hover) .pz-av>:not(.pz-av-tip),.pz-avg>:hover+* .pz-av>:not(.pz-av-tip){transform:translateY(round(calc(var(--pz-av-s) * -.08), 1px))}
-  .pz-avg>:has(+ * + :hover)>:not(.pz-av-tip),.pz-avg>:hover+*+*>:not(.pz-av-tip),
-  .pz-avg>:has(+ * + :hover) .pz-av>:not(.pz-av-tip),.pz-avg>:hover+*+* .pz-av>:not(.pz-av-tip){transform:translateY(round(calc(var(--pz-av-s) * -.03), 1px))}
+  .pz-avg>[data-pz-near='1']>:not(.pz-av-tip),.pz-avg>:hover+*>:not(.pz-av-tip),
+  .pz-avg>[data-pz-near='1'] .pz-av>:not(.pz-av-tip),.pz-avg>:hover+* .pz-av>:not(.pz-av-tip){transform:translateY(round(calc(var(--pz-av-s) * -.08), 1px))}
+  .pz-avg>[data-pz-near='2']>:not(.pz-av-tip),.pz-avg>:hover+*+*>:not(.pz-av-tip),
+  .pz-avg>[data-pz-near='2'] .pz-av>:not(.pz-av-tip),.pz-avg>:hover+*+* .pz-av>:not(.pz-av-tip){transform:translateY(round(calc(var(--pz-av-s) * -.03), 1px))}
   /* подсказка встаёт над поднятым аватаром */
   .pz-avg .pz-av:hover>.pz-av-tip{bottom:calc(100% + 8px + var(--pz-av-s) * .16)}
 }

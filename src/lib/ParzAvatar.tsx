@@ -471,6 +471,15 @@ export function ParzAvatarGroup({ children, max, total, size = 'md', shape = 'ci
     tipRaf.current = requestAnimationFrame(follow);
   };
   useEffect(() => () => cancelAnimationFrame(tipRaf.current), []);
+  const near = useRef<Element[]>([]);
+  /** Отмечает двух соседей слева от аватара под мышью. null — убрать отметки. */
+  const wave = (target: EventTarget | null) => {
+    let el = target instanceof Element ? target : null;
+    while (el && el.parentElement !== box.current) el = el.parentElement;
+    near.current.forEach(x => x.removeAttribute('data-pz-near'));
+    near.current = [];
+    for (let x = el?.previousElementSibling, i = 1; x && i < 3; x = x.previousElementSibling, i++) { x.setAttribute('data-pz-near', String(i)); near.current.push(x); }
+  };
   const tipAt = (target: EventTarget | null) => {
     if (!tooltips) return;
     const el = (target as HTMLElement | null)?.closest?.('[data-pz-tip]') as HTMLElement | null;
@@ -494,8 +503,8 @@ export function ParzAvatarGroup({ children, max, total, size = 'md', shape = 'ci
 
   return (
     <div ref={box} className={`pz-avg${spread && fit == null && sp > -OVERLAP[spacing] + 0.04 ? ' is-spread' : ''}${className ? ` ${className}` : ''}`} role="group" aria-label={ariaLabel} style={{ ...vars, ...style }}
-      onPointerOver={e => { if (e.pointerType === 'mouse') tipAt(e.target); }} onPointerLeave={tipHide}
-      onFocus={e => { if ((e.target as HTMLElement).matches?.(':focus-visible')) tipAt(e.target); }} onBlur={e => { if (!box.current?.contains(e.relatedTarget as Node)) tipHide(); }}>
+      onPointerOver={e => { if (e.pointerType !== 'touch') wave(e.target); if (e.pointerType === 'mouse') tipAt(e.target); }} onPointerLeave={() => { wave(null); tipHide(); }}
+      onFocus={e => { const kbd = !!(e.target as HTMLElement).matches?.(':focus-visible'); box.current?.toggleAttribute('data-pz-kbd', kbd); if (kbd) tipAt(e.target); }} onBlur={e => { box.current?.removeAttribute('data-pz-kbd'); if (!box.current?.contains(e.relatedTarget as Node)) tipHide(); }}>
       {shown.map((c, i) => <GCtx.Provider key={c.key ?? i} value={ctx(i)}>{c}</GCtx.Provider>)}
       {rest > 0 && (onMoreClick
         ? <button type="button" className={moreCls} style={moreVars} onClick={onMoreClick} aria-label={moreAria}>{moreFace}</button>
