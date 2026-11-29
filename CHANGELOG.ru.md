@@ -12,6 +12,8 @@ npm update @carparkteam/parz-ui
 
 ## Unreleased
 
+## 1.2.0 — 2026-11-29
+
 ### Добавлено
 - **Parz Title Tabs** — новый компонент: крупные заголовки-вкладки со значком и числом; листаются пальцем, цвет (`--parz-accent`, `accentRef`) и значок перетекают; «потяни, чтобы добавить» (`onAdd`); через `ref` (`setProgress`, `release`) едут за Parz Pager. Поддерживает `ParzProvider`. **Parz Title Tabs**: список поверх контейнера — переход, «Новый», «Порядок» с перетаскиванием (`onReorder`), «•••» (`onItemMore`), `listActions`, `listOpen`, `listContainer`, `openList()` / `closeList()`.
 - **Parz Pager** — новый компонент: страницы со свайпом, инерцией и пружиной, сопротивление за краем, колесо и клавиатура; `onProgress` и `onRelease` для точек, параллакса и Parz Title Tabs. Поддерживает `ParzProvider`. Эффекты `effect` (slide, scale, tilt, fade), `peek`, точки `dots`, стрелки `arrows`, автолистание `autoplay`, `theme`. `pageWidth`: страница по центру в широком контейнере. `loop`: бесконечная лента без перемотки к началу; автолистание без `loop` останавливается на последней.

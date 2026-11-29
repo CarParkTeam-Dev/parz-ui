@@ -12,6 +12,8 @@ npm update @carparkteam/parz-ui
 
 ## Unreleased
 
+## 1.2.0 — 2026-11-29
+
 ### Ավելացվել է
 - **Parz Title Tabs** — նոր կոմպոնենտ՝ խոշոր վերնագրեր-ներդիրներ պատկերակով և թվով; թերթվում են մատով, գույնը (`--parz-accent`, `accentRef`) և պատկերակը հոսում են; «քաշիր՝ ավելացնելու համար» (`onAdd`); `ref`-ով (`setProgress`, `release`) հետևում են Parz Pager-ին։ Աջակցում է `ParzProvider`-ին։ **Parz Title Tabs**. ցուցակ տարայի վրա՝ անցում, «Նոր», «Հերթականություն» քաշելով (`onReorder`), «•••» (`onItemMore`), `listActions`, `listOpen`, `listContainer`, `openList()` / `closeList()`։
 - **Parz Pager** — նոր կոմպոնենտ՝ սահեցվող էջեր իներցիայով և զսպանակով, դիմադրություն եզրին, անիվ և ստեղնաշար; `onProgress` և `onRelease`՝ կետերի, պարալաքսի և Parz Title Tabs-ի համար։ Աջակցում է `ParzProvider`-ին։ Էֆեկտներ `effect` (slide, scale, tilt, fade), `peek`, `dots`, `arrows`, `autoplay`, `theme`։ `pageWidth`՝ էջը կենտրոնում է լայն տարայում։ `loop`՝ անվերջ շերտ առանց սկզբին վերադառնալու; առանց `loop`-ի ինքնաթերթումը կանգնում է վերջին էջում։

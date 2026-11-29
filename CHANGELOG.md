@@ -12,6 +12,8 @@ npm update @carparkteam/parz-ui
 
 ## Unreleased
 
+## 1.2.0 — 2026-11-29
+
 ### Added
 - **Parz Title Tabs** — new component: large title tabs with an icon and a count; swipeable, the color (`--parz-accent`, `accentRef`) and icon flow along; pull to add (`onAdd`); follows Parz Pager via `ref` (`setProgress`, `release`). Supports `ParzProvider`. **Parz Title Tabs**: a list over the container — jump, “New”, “Reorder” with dragging (`onReorder`), “•••” (`onItemMore`), `listActions`, `listOpen`, `listContainer`, `openList()` / `closeList()`.
 - **Parz Pager** — new component: swipeable pages with inertia and a spring, edge resistance, wheel and keyboard; `onProgress` and `onRelease` for dots, parallax and Parz Title Tabs. Supports `ParzProvider`. Effects `effect` (slide, scale, tilt, fade), `peek`, `dots`, `arrows`, `autoplay`, `theme`. `pageWidth`: the page centers in wide containers. `loop`: an endless strip with no rewind; without `loop` autoplay stops on the last page.
